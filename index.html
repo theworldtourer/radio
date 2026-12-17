@@ -307,10 +307,13 @@
             <button type="button" onclick="hideMessage()" class="text-rose-300 hover:text-white font-bold px-1.5">✕</button>
         </div>
 
-        <!-- Alt Bilgi / Geliştirici İmzası -->
-        <footer class="pt-1 pb-2 text-center">
+        <!-- Alt Bilgi / Geliştirici İmzası & Telif Notu -->
+        <footer class="pt-1 pb-2 text-center space-y-1">
             <p class="text-[11px] font-medium tracking-wide text-slate-500">
                 Developed by <span class="text-slate-400 font-semibold">Tolga Balkan</span>
+            </p>
+            <p class="text-[9.5px] leading-relaxed text-slate-600 px-2">
+                All station logos, names, and audio streams belong to their respective owners (Radio Bremen &amp; Klassik Radio AG). For personal, non-commercial use only.
             </p>
         </footer>
 
@@ -1141,54 +1144,6 @@
         // İlk yükleme ve 15 saniyede bir otomatik canlı parça güncellemesi
         selectStation('bremen', false);
         nowPlayingInterval = setInterval(() => fetchNowPlaying(false), 15000);
-
-        // iOS Ana Ekran ve Sekme İkonunu Dinamik Oluştur (Apple Tarzı Cam Radyo İkonu)
-        (function generateAppIcons() {
-            const svgString = `
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-                    <defs>
-                        <linearGradient id="iosBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#1e293b"/>
-                            <stop offset="100%" stop-color="#090d16"/>
-                        </linearGradient>
-                        <linearGradient id="waveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#a3cf28"/>
-                            <stop offset="100%" stop-color="#fbbf24"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="512" height="512" fill="url(#iosBg)"/>
-                    <!-- Yumuşak Cam Kart -->
-                    <rect x="96" y="136" width="320" height="240" rx="56" fill="#0f172a" stroke="#334155" stroke-width="4"/>
-                    <!-- Sol Hoparlör Izgarası -->
-                    <circle cx="196" cy="256" r="56" fill="#1e293b" stroke="url(#waveGrad)" stroke-width="8"/>
-                    <circle cx="196" cy="256" r="20" fill="url(#waveGrad)"/>
-                    <!-- Sağ Frekans Kadranı ve Kontrol -->
-                    <rect x="284" y="196" width="84" height="36" rx="12" fill="#090d16" stroke="#334155" stroke-width="3"/>
-                    <line x1="322" y1="204" x2="322" y2="224" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="304" cy="288" r="18" fill="#334155"/>
-                    <circle cx="352" cy="288" r="18" fill="#a3cf28"/>
-                </svg>
-            `.trim();
-
-            const faviconLink = document.getElementById('favicon-link');
-            if (faviconLink) {
-                faviconLink.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
-            }
-
-            const img = new Image();
-            img.onload = function () {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, 512, 512);
-                const appleLink = document.getElementById('apple-icon-link');
-                if (appleLink) {
-                    appleLink.href = canvas.toDataURL('image/png');
-                }
-            };
-            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
-        })();
     </script>
 </body>
 </html>
