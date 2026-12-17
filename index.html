@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Bremen Eins & Klassik Radio Çalar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* Özel Ses Kaydırıcısı */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #334155;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #f8fafc;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Ekolayzır Animasyonu */
+        @keyframes eqBar {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .eq-bar {
+            width: 4px;
+            height: 6px;
+            border-radius: 999px;
+            transition: background-color 0.3s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eqBar 0.8s ease-in-out infinite 0.0s; }
+        .playing .eq-bar:nth-child(2) { animation: eqBar 0.65s ease-in-out infinite 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: eqBar 0.9s ease-in-out infinite 0.4s; }
+        .playing .eq-bar:nth-child(4) { animation: eqBar 0.7s ease-in-out infinite 0.1s; }
+        .playing .eq-bar:nth-child(5) { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-slate-950 via-[#0f172a] to-slate-950">
+
+    <!-- Ana Uygulama Konteyneri -->
+    <main class="w-full max-w-md mx-auto flex flex-col gap-4">
+
+        <!-- Üst Başlık & Canlı Durum Rozeti -->
+        <header class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9m14.2 0c3.9 3.9 3.9 10.3 0 14.2M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5m8.4 0c2.3 2.3 2.3 6.1 0 8.5M12 12h.01" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight text-white leading-tight">Canlı Radyo</h1>
+                    <p class="text-xs text-slate-400">Bremen &amp; Klassik</p>
+                </div>
+            </div>
+
+            <div id="status-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/70 text-xs font-medium text-slate-300">
+                <span id="status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                <span id="status-text">Hazır</span>
+            </div>
+        </header>
+
+        <!-- Kanal Seçim Kartları (Kare Logolu) -->
+        <section class="grid grid-cols-2 gap-3" aria-label="Radyo Kanalları">
+            <!-- Bremen Eins Kartı -->
+            <button id="card-bremen" type="button" onclick="selectStation('bremen', true)"
+                class="group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
+                <div class="w-full flex items-center justify-between mb-3">
+                    <div class="w-14 h-14 rounded-xl bg-[#9ec925] flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-12 h-12" aria-hidden="true">
+                            <circle cx="50" cy="34" r="14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+                            <line x1="50" y1="20" x2="50" y2="34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                            <text x="50" y="65" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="11" font-weight="700">bremen</text>
+                            <text x="50" y="84" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="22" font-weight="800">eins</text>
+                        </svg>
+                    </div>
+                    <span id="badge-bremen" class="text-[#a3cf28] transition-opacity duration-200">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
+                            <path d="M15.932 7.757a.75.75 0 011.061 0 6 6 0 010 8.486.75.75 0 01-1.06-1.061 4.5 4.5 0 000-6.364.75.75 0 010-1.06z"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="text-sm font-bold text-white leading-snug">Bremen Eins</span>
+                <span class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">Der Sound meines Lebens</span>
+            </button>
+
+            <!-- Klassik Radio Kartı -->
+            <button id="card-klassik" type="button" onclick="selectStation('klassik', true)"
+                class="group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
+                <div class="w-full flex items-center justify-between mb-3">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-12 h-12" aria-hidden="true">
+                            <rect x="26" y="18" width="9" height="32" fill="#0f172a"/>
+                            <path d="M46 18 C36 24, 36 44, 46 50 L46 18 Z" fill="#0f172a"/>
+                            <text x="50" y="67" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="800">klassik</text>
+                            <text x="43" y="83" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="13" font-weight="600">radio</text>
+                            <path d="M68 74 v10 M63 79 h10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span id="badge-klassik" class="text-amber-400 opacity-0 transition-opacity duration-200">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
+                            <path d="M15.932 7.757a.75.75 0 011.061 0 6 6 0 010 8.486.75.75 0 01-1.06-1.061 4.5 4.5 0 000-6.364.75.75 0 010-1.06z"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="text-sm font-bold text-white leading-snug">Klassik Radio</span>
+                <span class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">zum Entspannen &amp; Genießen</span>
+            </button>
+        </section>
+
+        <!-- Ana Oynatıcı Kartı -->
+        <section id="player-card" class="relative overflow-hidden rounded-3xl bg-slate-900/95 border border-slate-800/90 p-5 sm:p-6 shadow-2xl transition-all duration-300">
+            <!-- Arka Plan Yumuşak Parlama -->
+            <div id="ambient-glow" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-[#a3cf28]/15 blur-3xl transition-colors duration-500"></div>
+
+            <div class="relative flex flex-col items-center text-center">
+                <!-- Büyük Kanal Logosu -->
+                <div id="hero-logo-box" class="w-24 h-24 rounded-3xl bg-[#9ec925] flex items-center justify-center shadow-xl mb-4 transition-all duration-300">
+                    <!-- JS ile doldurulur -->
+                </div>
+
+                <!-- Frekans / Tür Etiketi -->
+                <span id="station-tag" class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 text-[11px] font-semibold text-slate-300 tracking-wide mb-2">
+                    Radio Bremen • 93.8 FM
+                </span>
+
+                <!-- Kanal Adı ve Slogan -->
+                <h2 id="station-title" class="text-2xl font-extrabold text-white tracking-tight">Bremen Eins</h2>
+                <p id="station-subtitle" class="text-xs text-slate-400 mt-0.5 mb-5">Der Sound meines Lebens</p>
+
+                <!-- Şu An Çalıyor / Program & Parça Kartı -->
+                <div class="w-full rounded-2xl bg-slate-950/80 border border-slate-800/90 p-3.5 mb-5 text-left flex items-center gap-3.5 shadow-inner">
+                    <!-- Albüm Kapağı / Yedek İkon -->
+                    <div class="relative w-16 h-16 rounded-xl bg-slate-800/90 border border-slate-700/60 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img id="np-cover-img" src="" alt="Albüm Kapağı" class="hidden w-full h-full object-cover"
+                             onerror="this.classList.add('hidden'); document.getElementById('np-fallback-visual').classList.remove('hidden');">
+                        <div id="np-fallback-visual" class="text-slate-500 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"/>
+                                <circle cx="12" cy="12" r="2.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Program, Şarkı ve Sanatçı Bilgileri -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+                                <span id="np-station-badge" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">BREMEN EINS • LIVE</span>
+                            </div>
+                            <button type="button" onclick="fetchNowPlaying(true)" title="Parça bilgisini yenile"
+                                class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0">
+                                <svg id="np-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Yayın Programı & Sunucu -->
+                        <p id="np-program" class="text-[11px] font-semibold text-[#b5dc4a] truncate">Der Nachmittag</p>
+
+                        <!-- Çalan Şarkı / Eser Adı -->
+                        <p id="np-track" class="text-sm font-bold text-white truncate mt-0.5">Yayın bilgisi yükleniyor...</p>
+
+                        <!-- Sanatçı / Besteci -->
+                        <p id="np-artist" class="text-xs text-slate-400 truncate mt-0.5">Der Sound meines Lebens</p>
+                    </div>
+                </div>
+
+                <!-- Ekolayzır Çubukları -->
+                <div id="equalizer" class="flex items-end justify-center gap-1.5 h-6 mb-5" aria-hidden="true">
+                    <span class="eq-bar bg-[#a3cf28]"></span>
+                    <span class="eq-bar bg-[#a3cf28]"></span>
+                    <span class="eq-bar bg-[#a3cf28]"></span>
+                    <span class="eq-bar bg-[#a3cf28]"></span>
+                    <span class="eq-bar bg-[#a3cf28]"></span>
+                </div>
+
+                <!-- Oynatma Kontrolleri -->
+                <div class="flex items-center justify-center gap-6 mb-6">
+                    <button type="button" onclick="toggleOtherStation()" title="Önceki Kanal"
+                        class="w-11 h-11 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-all active:scale-95 border border-slate-700/70">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+
+                    <button id="play-btn" type="button" onclick="togglePlay()" aria-label="Oynat veya Duraklat"
+                        class="w-16 h-16 rounded-full bg-[#a3cf28] hover:brightness-105 text-slate-950 flex items-center justify-center shadow-xl shadow-[#a3cf28]/25 transition-all active:scale-95">
+                        <svg id="play-icon" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pause-icon" class="hidden w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" onclick="toggleOtherStation()" title="Sonraki Kanal"
+                        class="w-11 h-11 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-all active:scale-95 border border-slate-700/70">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Ses Kontrolü -->
+                <div class="w-full flex items-center gap-3 px-1">
+                    <button id="mute-btn" type="button" onclick="toggleMute()" aria-label="Sesi Aç/Kapat"
+                        class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0 transition-colors">
+                        <svg id="vol-on-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        </svg>
+                        <svg id="vol-off-icon" class="hidden w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                        </svg>
+                    </button>
+                    <input id="volume-slider" type="range" min="0" max="100" value="85" class="w-full" aria-label="Ses Seviyesi">
+                    <span id="volume-label" class="text-xs font-medium text-slate-400 w-9 text-right">85%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Uyku Zamanlayıcısı -->
+        <section class="rounded-2xl bg-slate-900/80 border border-slate-800/80 p-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+                <span id="timer-status">Uyku Zamanlayıcısı</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="setSleepTimer(15)" data-timer="15" class="timer-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors">15 dk</button>
+                <button type="button" onclick="setSleepTimer(30)" data-timer="30" class="timer-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors">30 dk</button>
+                <button type="button" onclick="setSleepTimer(60)" data-timer="60" class="timer-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors">60 dk</button>
+                <button id="timer-cancel-btn" type="button" onclick="setSleepTimer(0)" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-300 transition-colors">İptal</button>
+            </div>
+        </section>
+
+        <!-- Bilgi / Hata Mesaj Kutusu -->
+        <div id="message-box" class="hidden rounded-2xl bg-rose-950/80 border border-rose-800/80 px-4 py-3 text-xs text-rose-200 flex items-center justify-between gap-2">
+            <span id="message-text"></span>
+            <button type="button" onclick="hideMessage()" class="text-rose-300 hover:text-white font-bold px-1.5">✕</button>
+        </div>
+
+        <!-- Alt Bilgi / Geliştirici İmzası -->
+        <footer class="pt-1 pb-2 text-center">
+            <p class="text-[11px] font-medium tracking-wide text-slate-500">
+                Developed by <span class="text-slate-400 font-semibold">Tolga Balkan</span>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Gizli Audio Elementi -->
+    <audio id="radio-audio" preload="none" crossorigin="anonymous"></audio>
+
+    <script>
+        // Radyo İstasyonları Yapılandırması
+        const STATIONS = {
+            bremen: {
+                key: 'bremen',
+                name: 'Bremen Eins',
+                badgeName: 'BREMEN EINS • LIVE',
+                slogan: 'Der Sound meines Lebens',
+                tag: 'Radio Bremen • 93.8 FM',
+                accentHex: '#a3cf28',
+                logoBg: '#9ec925',
+                streams: [
+                    'https://icecast.radiobremen.de/rb/bremeneins/live/mp3/128/stream.mp3',
+                    'https://icecast.radiobremen.de/rb/bremeneins/live/mp3/64/stream.mp3'
+                ],
+                heroSvg: `
+                    <svg viewBox="0 0 100 100" class="w-20 h-20" aria-hidden="true">
+                        <circle cx="50" cy="34" r="14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+                        <line x1="50" y1="20" x2="50" y2="34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                        <text x="50" y="65" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="11" font-weight="700">bremen</text>
+                        <text x="50" y="84" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="22" font-weight="800">eins</text>
+                    </svg>
+                `
+            },
+            klassik: {
+                key: 'klassik',
+                name: 'Klassik Radio',
+                badgeName: 'KLASSIK RADIO • LIVE',
+                slogan: 'zum Entspannen & Genießen',
+                tag: 'Klassik & Filmmusik • Live',
+                accentHex: '#fbbf24',
+                logoBg: '#ffffff',
+                streams: [
+                    'https://stream.klassikradio.de/live/mp3-192/stream.klassikradio.de/',
+                    'https://klassikr.streamabc.net/klr-klassikradiolive-mp3-192-2177916',
+                    'https://stream.klassikradio.de/live/mp3-128/stream.klassikradio.de/'
+                ],
+                heroSvg: `
+                    <svg viewBox="0 0 100 100" class="w-20 h-20" aria-hidden="true">
+                        <rect x="26" y="18" width="9" height="32" fill="#0f172a"/>
+                        <path d="M46 18 C36 24, 36 44, 46 50 L46 18 Z" fill="#0f172a"/>
+                        <text x="50" y="67" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="800">klassik</text>
+                        <text x="43" y="83" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="13" font-weight="600">radio</text>
+                        <path d="M68 74 v10 M63 79 h10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                `
+            }
+        };
+
+        // Durum Değişkenleri
+        let currentStationKey = 'bremen';
+        let currentStreamIndex = 0;
+        let isPlaying = false;
+        let isMuted = false;
+        let lastVolume = 0.85;
+        let fetchRequestId = 0;
+        let nowPlayingInterval = null;
+        let sleepInterval = null;
+        let sleepRemainingSeconds = 0;
+
+        // DOM Referansları
+        const audio = document.getElementById('radio-audio');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const cardBremen = document.getElementById('card-bremen');
+        const cardKlassik = document.getElementById('card-klassik');
+        const badgeBremen = document.getElementById('badge-bremen');
+        const badgeKlassik = document.getElementById('badge-klassik');
+        const heroLogoBox = document.getElementById('hero-logo-box');
+        const ambientGlow = document.getElementById('ambient-glow');
+        const stationTag = document.getElementById('station-tag');
+        const stationTitle = document.getElementById('station-title');
+        const stationSubtitle = document.getElementById('station-subtitle');
+        const npCoverImg = document.getElementById('np-cover-img');
+        const npFallbackVisual = document.getElementById('np-fallback-visual');
+        const npStationBadge = document.getElementById('np-station-badge');
+        const npProgram = document.getElementById('np-program');
+        const npTrack = document.getElementById('np-track');
+        const npArtist = document.getElementById('np-artist');
+        const npRefreshIcon = document.getElementById('np-refresh-icon');
+        const equalizer = document.getElementById('equalizer');
+        const playBtn = document.getElementById('play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const volumeSlider = document.getElementById('volume-slider');
+        const volumeLabel = document.getElementById('volume-label');
+        const volOnIcon = document.getElementById('vol-on-icon');
+        const volOffIcon = document.getElementById('vol-off-icon');
+        const timerStatus = document.getElementById('timer-status');
+        const timerCancelBtn = document.getElementById('timer-cancel-btn');
+        const messageBox = document.getElementById('message-box');
+        const messageText = document.getElementById('message-text');
+
+        audio.volume = lastVolume;
+
+        // Saate göre yedek yayın kuşağı adı
+        function getCurrentProgramName(stationKey) {
+            const hour = new Date().getHours();
+            if (stationKey === 'bremen') {
+                if (hour < 6) return 'ARD Hitnacht';
+                if (hour < 10) return 'Bremen Eins am Morgen';
+                if (hour < 14) return 'Bremen Eins am Vormittag';
+                if (hour < 18) return 'Der Nachmittag';
+                if (hour < 22) return 'Bremen Eins am Abend';
+                return 'Bremen Eins Musiknacht';
+            } else {
+                if (hour < 6) return 'Klassik zur Nacht';
+                if (hour < 10) return 'Entspannt in den Tag';
+                if (hour < 14) return 'Klassik bei der Arbeit';
+                if (hour < 18) return 'Schöne Musik am Nachmittag';
+                if (hour < 22) return 'Klassik Lounge & Filmmusik';
+                return 'Klassik zur Nacht';
+            }
+        }
+
+        // Çoklu CORS Proxy ile metin/JSON çekme
+        async function fetchWithCorsFallback(targetUrl) {
+            const sep = targetUrl.includes('?') ? '&' : '?';
+            const bustedUrl = `${targetUrl}${sep}_cb=${Date.now()}`;
+            const candidates = [
+                targetUrl,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(bustedUrl)}`,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(bustedUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(bustedUrl)}`
+            ];
+
+            for (const url of candidates) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                try {
+                    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                    clearTimeout(timer);
+                    if (res.ok) {
+                        const text = await res.text();
+                        if (text && text.trim().length > 10) return text;
+                    }
+                } catch (_) {
+                    clearTimeout(timer);
+                }
+            }
+            return null;
+        }
+
+        // ICY StreamTitle Canlı Metadata Okuyucu
+        async function fetchIcyMetadata(streamUrl) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 4500);
+            try {
+                const res = await fetch(streamUrl, {
+                    headers: { 'Icy-MetaData': '1' },
+                    signal: controller.signal
+                });
+                const metaint = parseInt(res.headers.get('icy-metaint') || '0', 10);
+                if (!metaint || !res.body) {
+                    controller.abort();
+                    return '';
+                }
+                const reader = res.body.getReader();
+                let received = 0;
+                const chunks = [];
+                while (received < metaint + 4096) {
+                    const { value, done } = await reader.read();
+                    if (done || !value) break;
+                    chunks.push(value);
+                    received += value.length;
+                }
+                controller.abort();
+                const buffer = new Uint8Array(received);
+                let offset = 0;
+                for (const c of chunks) {
+                    buffer.set(c, offset);
+                    offset += c.length;
+                }
+                if (buffer.length > metaint) {
+                    const metaLen = buffer[metaint] * 16;
+                    if (metaLen > 0 && buffer.length >= metaint + 1 + metaLen) {
+                        const metaBytes = buffer.slice(metaint + 1, metaint + 1 + metaLen);
+                        const metaStr = new TextDecoder('utf-8').decode(metaBytes);
+                        const match = metaStr.match(/StreamTitle='([^']*)'/);
+                        if (match && match[1]) return match[1].trim();
+                    }
+                }
+            } catch (_) {
+                clearTimeout(timer);
+            }
+            return '';
+        }
+
+        // CORS engeline takılmayan JSONP TuneIn Canlı Yayın Sorgusu
+        function fetchTuneInJsonp(stationId) {
+            return new Promise((resolve) => {
+                const cbName = 'tiCb_' + stationId + '_' + Math.floor(Math.random() * 1000000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve(null);
+                }, 5000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve(data);
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    resolve(null);
+                };
+                script.src = `https://opml.radiotime.com/Describe.ashx?id=${stationId}&render=json&callback=${cbName}&_=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        // Deezer JSONP Albüm Kapağı Arama
+        function searchDeezerCoverJsonp(query) {
+            return new Promise((resolve) => {
+                if (!query) return resolve('');
+                const cbName = 'dzCb_' + Math.floor(Math.random() * 1000000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve('');
+                }, 4000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    if (data && Array.isArray(data.data) && data.data.length > 0) {
+                        const first = data.data[0];
+                        const pic = (first.album && (first.album.cover_big || first.album.cover_medium)) ||
+                                    (first.artist && first.artist.picture_big) || '';
+                        resolve(pic);
+                    } else {
+                        resolve('');
+                    }
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    resolve('');
+                };
+                script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&output=jsonp&callback=${cbName}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        // Klassik Radio JSON ayrıştırıcı
+        function extractKlassikTrack(obj, depth = 0) {
+            if (!obj || typeof obj !== 'object' || depth > 4) return null;
+            if (Array.isArray(obj)) {
+                for (const item of obj) {
+                    const found = extractKlassikTrack(item, depth + 1);
+                    if (found) return found;
+                }
+                return null;
+            }
+            const title = obj.title || obj.song || obj.track || obj.work || obj.name;
+            const artist = obj.artist || obj.composer || obj.interpreter || obj.interpret || obj.performer;
+            const cover = obj.cover || obj.image || obj.artwork || obj.coverUrl || obj.picture || '';
+            if (typeof title === 'string' && title.length > 2 && typeof artist === 'string' && artist.length > 1) {
+                return { title: title.trim(), artist: artist.trim(), cover };
+            }
+            for (const key of Object.keys(obj)) {
+                const found = extractKlassikTrack(obj[key], depth + 1);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // Gürültü/UI metin filtresi
+        function isUiNoiseLine(line) {
+            if (!line) return true;
+            const lower = line.toLowerCase();
+            return (
+                lower === 'jetzt läuft:' ||
+                lower === 'jetzt läuft' ||
+                lower === 'live' ||
+                lower.startsWith('audio ') ||
+                lower.includes('livestream') ||
+                lower.includes('ton ein-/ausschalten') ||
+                lower.includes('lautstärkeregler') ||
+                lower.includes('sendungsinforma') ||
+                lower.includes('titelsuche') ||
+                lower.includes('podcasts') ||
+                lower.includes('nachricht ins studio') ||
+                lower.includes('davor lief') ||
+                lower.includes('als nächstes läuft') ||
+                /^um\s+\d{1,2}:\d{2}\s+uhr/i.test(line)
+            );
+        }
+
+        // Canlı Yayın Parça, Program ve Kapak Bilgisi Çekme
+        async function fetchNowPlaying(isManual = false) {
+            const reqId = ++fetchRequestId;
+            const requestedStationKey = currentStationKey;
+            const station = STATIONS[requestedStationKey];
+
+            if (isManual && npRefreshIcon) {
+                npRefreshIcon.classList.add('animate-spin');
+            }
+
+            let programTitle = getCurrentProgramName(requestedStationKey);
+            let trackTitle = '';
+            let trackArtist = '';
+            let coverUrl = '';
+
+            try {
+                if (requestedStationKey === 'bremen') {
+                    const [playlistRaw, pageRaw, jinaRaw, icyTitle] = await Promise.all([
+                        fetchWithCorsFallback('https://www.bremeneins.de/playlist-102~_format-json.json'),
+                        fetchWithCorsFallback('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
+                        (async () => {
+                            try {
+                                const res = await fetch(`https://r.jina.ai/http://www.bremeneins.de/livestream/livestream-bremeneins-102.html?_t=${Date.now()}`, { cache: 'no-store' });
+                                return res.ok ? await res.text() : null;
+                            } catch (_) { return null; }
+                        })(),
+                        fetchIcyMetadata(station.streams[0])
+                    ]);
+
+                    if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
+
+                    // 1. HTML DOM ayrıştırma (#audiolivestreamplayer)
+                    let hostImageUrl = '';
+                    if (pageRaw) {
+                        try {
+                            const doc = new DOMParser().parseFromString(pageRaw, 'text/html');
+                            const bTitleEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-text, .audiolivestreamplayer-broadcast-title-text');
+                            const bAddonEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-addon, .audiolivestreamplayer-broadcast-title-addon');
+                            if (bTitleEl && bTitleEl.textContent.trim()) {
+                                const mainP = bTitleEl.textContent.trim();
+                                const addonP = bAddonEl ? bAddonEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                                programTitle = addonP ? `${mainP} ${addonP}` : mainP;
+                            }
+
+                            const currentEntry = doc.querySelector('.audiolivestreamplayer-playlist-entry.-audiolivestreamplayer-playlist-entry-current, .audiolivestreamplayer-playlist-entry-current');
+                            if (currentEntry) {
+                                const artistEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-artist');
+                                const songEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-song');
+                                if (songEl && songEl.textContent.trim()) {
+                                    trackTitle = songEl.textContent.trim();
+                                    trackArtist = artistEl ? artistEl.textContent.trim() : '';
+                                }
+                            }
+
+                            const hostImg = doc.querySelector('.audiolivestreamplayer-player-image');
+                            if (hostImg && hostImg.getAttribute('src')) {
+                                const src = hostImg.getAttribute('src');
+                                hostImageUrl = src.startsWith('http') ? src : `https://www.bremeneins.de${src}`;
+                            }
+                        } catch (_) {}
+                    }
+
+                    // 2. Bremen Eins JSON Playlist
+                    if (!trackTitle && playlistRaw) {
+                        try {
+                            const data = JSON.parse(playlistRaw);
+                            const list = Array.isArray(data) ? data : (data.items || data.playlist || []);
+                            if (list.length > 0) {
+                                const latest = list[0];
+                                trackTitle = (latest.title || latest.track || latest.song || '').trim();
+                                trackArtist = (latest.artist || latest.interpret || '').trim();
+                                if (latest.cover || latest.image) coverUrl = latest.cover || latest.image;
+                            }
+                        } catch (_) {}
+                    }
+
+                    // 3. r.jina.ai Markdown ayrıştırma
+                    if ((!trackTitle || programTitle === getCurrentProgramName('bremen')) && jinaRaw) {
+                        const progMatch = jinaRaw.match(/###\s+([^\n]+?)\s+mit\s+\[([^\]]+)\]/i);
+                        if (progMatch) {
+                            programTitle = `${progMatch[1].trim()} mit ${progMatch[2].trim()}`;
+                        }
+                        if (!trackTitle) {
+                            const jetztIdx = jinaRaw.indexOf('Jetzt läuft:');
+                            if (jetztIdx !== -1) {
+                                const afterJetzt = jinaRaw.slice(jetztIdx + 'Jetzt läuft:'.length);
+                                const endIdx = afterJetzt.search(/Davor lief:|Als nächstes läuft:|Um\s+\d{1,2}:\d{2}\s+Uhr/i);
+                                const section = endIdx !== -1 ? afterJetzt.slice(0, endIdx) : afterJetzt.slice(0, 450);
+                                const lines = section
+                                    .split('\n')
+                                    .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
+                                    .filter(l => l.length > 1 && !isUiNoiseLine(l));
+                                if (lines.length >= 2) {
+                                    trackArtist = lines[0];
+                                    trackTitle = lines[1];
+                                } else if (lines.length === 1) {
+                                    trackTitle = lines[0];
+                                }
+                            }
+                        }
+                    }
+
+                    // 4. ICY StreamTitle yedeği
+                    if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('bremen eins')) {
+                        const parts = icyTitle.split(' - ');
+                        if (parts.length > 1) {
+                            trackArtist = parts[0].trim();
+                            trackTitle = parts.slice(1).join(' - ').trim();
+                        } else {
+                            trackTitle = icyTitle;
+                        }
+                    }
+
+                    // Şarkı yoksa yedek olarak sunucu fotoğrafını kullan
+                    if (!trackTitle && hostImageUrl) {
+                        coverUrl = hostImageUrl;
+                    }
+                } else if (requestedStationKey === 'klassik') {
+                    const [tiData, streamAbcChannelRaw, krJinaRaw, icyTitle] = await Promise.all([
+                        fetchTuneInJsonp('s14992'),
+                        fetchWithCorsFallback('https://api.streamabc.net/metadata/channel/klassikr-live.json'),
+                        (async () => {
+                            try {
+                                const res = await fetch(`https://r.jina.ai/http://www.klassikradio.de/?_t=${Date.now()}`, { cache: 'no-store' });
+                                return res.ok ? await res.text() : null;
+                            } catch (_) { return null; }
+                        })(),
+                        fetchIcyMetadata(station.streams[1])
+                    ]);
+
+                    if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
+
+                    // 1. StreamABC Kanal Metadata & Kapak Görseli
+                    if (streamAbcChannelRaw) {
+                        try {
+                            const parsed = JSON.parse(streamAbcChannelRaw);
+                            const found = extractKlassikTrack(parsed);
+                            if (found) {
+                                trackTitle = found.title;
+                                trackArtist = found.artist;
+                                if (found.cover) coverUrl = found.cover;
+                            }
+                            const rotId = parsed.rotid || parsed.rotationId || parsed.id || (parsed.current && (parsed.current.rotid || parsed.current.id));
+                            if (!coverUrl && rotId) {
+                                coverUrl = `https://api.streamabc.net/coverimages/cover/krrotid/${rotId}/klassikr-live?w=600&h=600`;
+                            }
+                        } catch (_) {}
+                    }
+
+                    // 2. TuneIn JSONP
+                    if (tiData && Array.isArray(tiData.body) && tiData.body.length > 0) {
+                        const item = tiData.body[0];
+                        if (item.current_show) programTitle = item.current_show;
+                        if (!trackTitle && item.current_song && !item.current_song.toLowerCase().includes('klassik radio')) {
+                            trackTitle = item.current_song.trim();
+                            trackArtist = (item.current_artist || '').trim();
+                        }
+                    }
+
+                    // 3. r.jina.ai ile render edilmiş Klassik Radio Webplayer çıktısı
+                    if ((!trackTitle || !coverUrl) && krJinaRaw) {
+                        const coverMatch = krJinaRaw.match(/https:\/\/api\.streamabc\.net\/coverimages\/cover\/krrotid\/\d+\/klassikr-live[^\s)"']*/i);
+                        if (!coverUrl && coverMatch) {
+                            coverUrl = coverMatch[0].replace(/&amp;/g, '&');
+                        }
+                        if (!trackTitle) {
+                            const lines = krJinaRaw
+                                .split('\n')
+                                .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
+                                .filter(l => l.length > 2 && !isUiNoiseLine(l));
+
+                            const krIdx = lines.findIndex(l => l.toLowerCase() === 'klassik radio');
+                            if (krIdx !== -1 && lines[krIdx + 1]) {
+                                const candTitle = lines[krIdx + 1];
+                                const candArtist = lines[krIdx + 2] || '';
+                                if (!/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candTitle)) {
+                                    trackTitle = candTitle;
+                                    if (candArtist && !/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candArtist)) {
+                                        trackArtist = candArtist;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 4. ICY StreamTitle yedeği
+                    if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('klassik radio')) {
+                        const parts = icyTitle.split(' - ');
+                        if (parts.length > 1) {
+                            trackArtist = parts[0].trim();
+                            trackTitle = parts.slice(1).join(' - ').trim();
+                        } else {
+                            trackTitle = icyTitle;
+                        }
+                    }
+                }
+
+                // Albüm kapağı ara (StreamABC kapağı yoksa iTunes + Deezer'dan ara)
+                if (trackTitle && !coverUrl) {
+                    const isGenericArtist = !trackArtist || trackArtist === station.slogan || trackArtist === station.name;
+                    const searchQuery = isGenericArtist ? trackTitle : `${trackArtist} - ${trackTitle}`;
+                    let foundAlbumArt = '';
+                    try {
+                        const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=5`);
+                        if (itunesRes.ok) {
+                            const itunesData = await itunesRes.json();
+                            if (itunesData.results && itunesData.results.length > 0) {
+                                const normTitle = trackTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                const normArtist = isGenericArtist ? '' : trackArtist.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                const bestMatch = itunesData.results.find(item => {
+                                    const itemTrack = (item.trackName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                                    const itemArtist = (item.artistName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                                    const titleOk = itemTrack.includes(normTitle) || normTitle.includes(itemTrack);
+                                    const artistOk = !normArtist || itemArtist.includes(normArtist) || normArtist.includes(itemArtist);
+                                    return titleOk && artistOk;
+                                }) || itunesData.results[0];
+
+                                if (bestMatch && bestMatch.artworkUrl100) {
+                                    foundAlbumArt = bestMatch.artworkUrl100.replace('100x100bb', '400x400bb');
+                                }
+                            }
+                        }
+                    } catch (_) {}
+
+                    if (!foundAlbumArt) {
+                        foundAlbumArt = await searchDeezerCoverJsonp(searchQuery);
+                    }
+                    if (foundAlbumArt) {
+                        coverUrl = foundAlbumArt;
+                    }
+                }
+
+                if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
+
+                // UI Güncelle
+                npProgram.textContent = programTitle;
+                if (trackTitle) {
+                    npTrack.textContent = trackTitle;
+                    npArtist.textContent = trackArtist || station.slogan;
+                } else {
+                    npTrack.textContent = programTitle;
+                    npArtist.textContent = station.slogan;
+                }
+
+                if (coverUrl) {
+                    npCoverImg.src = coverUrl;
+                    npCoverImg.classList.remove('hidden');
+                    npFallbackVisual.classList.add('hidden');
+                } else {
+                    npCoverImg.classList.add('hidden');
+                    npFallbackVisual.classList.remove('hidden');
+                }
+
+                updateMediaSession(trackTitle || programTitle, trackArtist || station.name, coverUrl);
+            } finally {
+                if (npRefreshIcon) {
+                    npRefreshIcon.classList.remove('animate-spin');
+                }
+            }
+        }
+
+        // Kilit Ekranı / Media Session Güncelleme
+        function updateMediaSession(title, artist, artworkUrl) {
+            if (!('mediaSession' in navigator)) return;
+            try {
+                const station = STATIONS[currentStationKey];
+                const artwork = artworkUrl ? [{ src: artworkUrl, sizes: '400x400', type: 'image/jpeg' }] : [];
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title || station.name,
+                    artist: artist || station.slogan,
+                    album: station.name,
+                    artwork
+                });
+            } catch (_) {}
+        }
+
+        // İstasyon Seçimi
+        function selectStation(stationKey, autoPlay = true) {
+            const station = STATIONS[stationKey];
+            if (!station) return;
+
+            currentStationKey = stationKey;
+            currentStreamIndex = 0;
+
+            // Kart vurguları
+            if (stationKey === 'bremen') {
+                cardBremen.className = 'group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                cardKlassik.className = 'group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                badgeBremen.classList.remove('opacity-0');
+                badgeKlassik.classList.add('opacity-0');
+                ambientGlow.style.backgroundColor = 'rgba(163, 207, 40, 0.15)';
+                npProgram.className = 'text-[11px] font-semibold text-[#b5dc4a] truncate';
+                playBtn.style.backgroundColor = '#a3cf28';
+            } else {
+                cardKlassik.className = 'group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border-2 border-amber-400 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                cardBremen.className = 'group relative flex flex-col items-start p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                badgeKlassik.classList.remove('opacity-0');
+                badgeBremen.classList.add('opacity-0');
+                ambientGlow.style.backgroundColor = 'rgba(251, 191, 36, 0.15)';
+                npProgram.className = 'text-[11px] font-semibold text-amber-300 truncate';
+                playBtn.style.backgroundColor = '#fbbf24';
+            }
+
+            // Ekolayzır renkleri
+            document.querySelectorAll('.eq-bar').forEach(bar => {
+                bar.style.backgroundColor = station.accentHex;
+            });
+
+            // Hero bilgileri
+            heroLogoBox.style.backgroundColor = station.logoBg;
+            heroLogoBox.innerHTML = station.heroSvg;
+            stationTag.textContent = station.tag;
+            stationTitle.textContent = station.name;
+            stationSubtitle.textContent = station.slogan;
+
+            // Now Playing sıfırla ve hemen yeni kanalın verisini çek
+            npStationBadge.textContent = station.badgeName;
+            npProgram.textContent = getCurrentProgramName(stationKey);
+            npTrack.textContent = 'Canlı parça bilgisi alınıyor...';
+            npArtist.textContent = station.slogan;
+            npCoverImg.classList.add('hidden');
+            npFallbackVisual.classList.remove('hidden');
+
+            fetchNowPlaying(true);
+
+            if (autoPlay) {
+                startPlayback();
+            }
+        }
+
+        function toggleOtherStation() {
+            const nextKey = currentStationKey === 'bremen' ? 'klassik' : 'bremen';
+            selectStation(nextKey, true);
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                pausePlayback();
+            } else {
+                startPlayback();
+            }
+        }
+
+        function startPlayback() {
+            const station = STATIONS[currentStationKey];
+            const streamUrl = station.streams[currentStreamIndex] || station.streams[0];
+            hideMessage();
+            setStatus('connecting', 'Bağlanıyor...');
+
+            audio.src = streamUrl;
+            audio.load();
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updatePlayButtonUI(true);
+                    setStatus('live', 'Canlı Yayında');
+                }).catch(() => {
+                    tryNextStreamOrFail();
+                });
+            }
+        }
+
+        function pausePlayback() {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+            isPlaying = false;
+            updatePlayButtonUI(false);
+            setStatus('paused', 'Duraklatıldı');
+        }
+
+        function tryNextStreamOrFail() {
+            const station = STATIONS[currentStationKey];
+            if (currentStreamIndex + 1 < station.streams.length) {
+                currentStreamIndex++;
+                startPlayback();
+            } else {
+                isPlaying = false;
+                updatePlayButtonUI(false);
+                setStatus('error', 'Bağlantı Hatası');
+                showMessage('Yayın akışına şu anda ulaşılamıyor. Tekrar deneyin.');
+            }
+        }
+
+        function updatePlayButtonUI(playing) {
+            if (playing) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                equalizer.classList.add('playing');
+            } else {
+                pauseIcon.classList.add('hidden');
+                playIcon.classList.remove('hidden');
+                equalizer.classList.remove('playing');
+            }
+        }
+
+        function setStatus(state, label) {
+            statusText.textContent = label;
+            statusDot.className = 'w-2 h-2 rounded-full';
+            if (state === 'live') {
+                statusDot.classList.add('bg-emerald-400', 'animate-pulse');
+            } else if (state === 'connecting') {
+                statusDot.classList.add('bg-amber-400', 'animate-ping');
+            } else if (state === 'error') {
+                statusDot.classList.add('bg-rose-500');
+            } else {
+                statusDot.classList.add('bg-slate-500');
+            }
+        }
+
+        // Ses Kontrolleri
+        volumeSlider.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            volumeLabel.textContent = `${val}%`;
+            audio.volume = val / 100;
+            if (val > 0) {
+                lastVolume = val / 100;
+                isMuted = false;
+                audio.muted = false;
+                volOnIcon.classList.remove('hidden');
+                volOffIcon.classList.add('hidden');
+            } else {
+                isMuted = true;
+                audio.muted = true;
+                volOnIcon.classList.add('hidden');
+                volOffIcon.classList.remove('hidden');
+            }
+        });
+
+        function toggleMute() {
+            if (isMuted || audio.volume === 0) {
+                isMuted = false;
+                audio.muted = false;
+                const restore = lastVolume > 0 ? lastVolume : 0.85;
+                audio.volume = restore;
+                volumeSlider.value = Math.round(restore * 100);
+                volumeLabel.textContent = `${Math.round(restore * 100)}%`;
+                volOnIcon.classList.remove('hidden');
+                volOffIcon.classList.add('hidden');
+            } else {
+                isMuted = true;
+                audio.muted = true;
+                volumeSlider.value = 0;
+                volumeLabel.textContent = '0%';
+                volOnIcon.classList.add('hidden');
+                volOffIcon.classList.remove('hidden');
+            }
+        }
+
+        // Uyku Zamanlayıcısı
+        function setSleepTimer(minutes) {
+            if (sleepInterval) {
+                clearInterval(sleepInterval);
+                sleepInterval = null;
+            }
+            if (!minutes || minutes <= 0) {
+                sleepRemainingSeconds = 0;
+                timerStatus.textContent = 'Uyku Zamanlayıcısı';
+                timerCancelBtn.classList.add('hidden');
+                return;
+            }
+            sleepRemainingSeconds = minutes * 60;
+            timerCancelBtn.classList.remove('hidden');
+            updateTimerDisplay();
+
+            sleepInterval = setInterval(() => {
+                sleepRemainingSeconds--;
+                if (sleepRemainingSeconds <= 0) {
+                    clearInterval(sleepInterval);
+                    sleepInterval = null;
+                    timerCancelBtn.classList.add('hidden');
+                    timerStatus.textContent = 'Uyku Zamanlayıcısı';
+                    pausePlayback();
+                } else {
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(sleepRemainingSeconds / 60);
+            const secs = sleepRemainingSeconds % 60;
+            timerStatus.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')} kaldı`;
+        }
+
+        function showMessage(msg) {
+            messageText.textContent = msg;
+            messageBox.classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            messageBox.classList.add('hidden');
+        }
+
+        audio.addEventListener('playing', () => {
+            isPlaying = true;
+            updatePlayButtonUI(true);
+            setStatus('live', 'Canlı Yayında');
+        });
+
+        audio.addEventListener('waiting', () => {
+            if (isPlaying) setStatus('connecting', 'Tamponlanıyor...');
+        });
+
+        audio.addEventListener('error', () => {
+            if (isPlaying) tryNextStreamOrFail();
+        });
+
+        if ('mediaSession' in navigator) {
+            try {
+                navigator.mediaSession.setActionHandler('play', startPlayback);
+                navigator.mediaSession.setActionHandler('pause', pausePlayback);
+                navigator.mediaSession.setActionHandler('previoustrack', toggleOtherStation);
+                navigator.mediaSession.setActionHandler('nexttrack', toggleOtherStation);
+            } catch (_) {}
+        }
+
+        // İlk yükleme ve 15 saniyede bir otomatik canlı parça güncellemesi
+        selectStation('bremen', false);
+        nowPlayingInterval = setInterval(() => fetchNowPlaying(false), 15000);
+    </script>
+</body>
+</html>
