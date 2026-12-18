@@ -43,6 +43,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        window.handleCoverImgError = window.handleCoverImgError || function () {
+            const img = document.getElementById('np-cover-img');
+            const fallback = document.getElementById('np-fallback-visual');
+            if (img) {
+                img.removeAttribute('src');
+                img.classList.add('hidden');
+            }
+            if (fallback) fallback.classList.remove('hidden');
+        };
+    </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -769,13 +780,13 @@
                 { url: `https://corsproxy.io/?url=${encodeURIComponent(page)}`, type: 'text' }
             ];
 
-            for (const src of sources) {
+            const attempts = sources.map(async (src) => {
                 const controller = new AbortController();
                 const timeout = setTimeout(() => controller.abort(), 4500);
                 try {
                     const response = await fetch(src.url, { signal: controller.signal, cache: 'no-store' });
                     clearTimeout(timeout);
-                    if (!response.ok) continue;
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
                     let raw = await response.text();
                     if (src.type === 'allorigins') {
                         const wrapped = JSON.parse(raw);
@@ -791,11 +802,39 @@
                     ) {
                         return parsed;
                     }
-                } catch (_) {
+                    throw new Error('No track');
+                } catch (err) {
                     clearTimeout(timeout);
+                    throw err;
                 }
+            });
+
+            try {
+                return await Promise.any(attempts);
+            } catch (_) {
+                return null;
             }
-            return null;
+        }
+
+        function isUiNoiseLine(line) {
+            if (!line) return true;
+            const lower = line.toLowerCase();
+            return (
+                lower === 'jetzt läuft:' ||
+                lower === 'jetzt läuft' ||
+                lower === 'live' ||
+                lower.startsWith('audio ') ||
+                lower.includes('livestream') ||
+                lower.includes('ton ein-/ausschalten') ||
+                lower.includes('lautstärkeregler') ||
+                lower.includes('sendungsinforma') ||
+                lower.includes('titelsuche') ||
+                lower.includes('podcasts') ||
+                lower.includes('nachricht ins studio') ||
+                lower.includes('davor lief') ||
+                lower.includes('als nächstes läuft') ||
+                /^um\s+\d{1,2}:\d{2}\s+uhr/i.test(line)
+            );
         }
 
         function extractKlassikTrack(obj, depth = 0) {
@@ -820,28 +859,6 @@
             return null;
         }
 
-        function isUiNoiseLine(line) {
-            if (!line) return true;
-            const lower = line.toLowerCase();
-            return (
-                lower === 'jetzt läuft:' ||
-                lower === 'jetzt läuft' ||
-                lower === 'live' ||
-                lower.startsWith('audio ') ||
-                lower.includes('livestream') ||
-                lower.includes('ton ein-/ausschalten') ||
-                lower.includes('lautstärkeregler') ||
-                lower.includes('sendungsinforma') ||
-                lower.includes('titelsuche') ||
-                lower.includes('podcasts') ||
-                lower.includes('nachricht ins studio') ||
-                lower.includes('davor lief') ||
-                lower.includes('als nächstes läuft') ||
-                /^um\s+\d{1,2}:\d{2}\s+uhr/i.test(line)
-            );
-        }
-
-        // Canlı Yayın Parça, Program ve Kapak Bilgisi Çekme
         async function fetchNowPlaying(isManual = false) {
             const reqId = ++fetchRequestId;
             const requestedStationKey = currentStationKey;
@@ -858,35 +875,28 @@
 
             try {
                 if (requestedStationKey === 'bremen') {
-                    const [rbApiRaw, playlistHtmlRaw, pageRaw, jinaRaw, orbBremenRaw, icyTitle] = await Promise.all([
-                        fetchWithCorsFallback('https://www.radiobremen.de/apps/php/ard/playlist.php?station=bremeneins'),
-                        fetchWithCorsFallback('https://www.bremeneins.de/playlist-102.html'),
+                    // Eski çalışan koddaki Bremen Eins kaynakları + titelsuche-112 yedeği
+                    const [playlistRaw, pageRaw, jinaRaw, titelJinaRaw, icyTitle] = await Promise.all([
+                        fetchWithCorsFallback('https://www.bremeneins.de/playlist-102~_format-json.json'),
                         fetchWithCorsFallback('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
-                        fetchJinaFresh('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
-                        fetchJinaFresh('https://onlineradiobox.com/de/bremeneins/playlist/'),
+                        (async () => {
+                            try {
+                                const res = await fetch(`https://r.jina.ai/http://www.bremeneins.de/livestream/livestream-bremeneins-102.html?_t=${Date.now()}`, { cache: 'no-store' });
+                                return res.ok ? await res.text() : null;
+                            } catch (_) { return null; }
+                        })(),
+                        fetchJinaFresh('https://www.bremeneins.de/suche/titelsuche-112.html'),
                         fetchIcyMetadata(station.streams[0])
                     ]);
 
                     if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
                     let hostImageUrl = '';
-                    if (rbApiRaw) {
-                        try {
-                            const rbData = JSON.parse(rbApiRaw);
-                            const items = Array.isArray(rbData) ? rbData : (rbData.items || rbData.playlist || rbData.songs || []);
-                            if (items.length > 0) {
-                                const cur = items[0];
-                                trackTitle = (cur.title || cur.song || cur.track || '').trim();
-                                trackArtist = (cur.artist || cur.interpret || '').trim();
-                                if (cur.cover || cur.image) coverUrl = cur.cover || cur.image;
-                            }
-                        } catch (_) {}
-                    }
 
-                    for (const htmlSource of [pageRaw, playlistHtmlRaw]) {
-                        if (!htmlSource) continue;
+                    // 1. Eski koddaki HTML DOM ayrıştırma (#audiolivestreamplayer)
+                    if (pageRaw) {
                         try {
-                            const doc = new DOMParser().parseFromString(htmlSource, 'text/html');
+                            const doc = new DOMParser().parseFromString(pageRaw, 'text/html');
                             const bTitleEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-text, .audiolivestreamplayer-broadcast-title-text');
                             const bAddonEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-addon, .audiolivestreamplayer-broadcast-title-addon');
                             if (bTitleEl && bTitleEl.textContent.trim()) {
@@ -895,28 +905,39 @@
                                 programTitle = addonP ? `${mainP} ${addonP}` : mainP;
                             }
 
-                            if (!trackTitle) {
-                                const currentEntry = doc.querySelector('.audiolivestreamplayer-playlist-entry.-audiolivestreamplayer-playlist-entry-current, .audiolivestreamplayer-playlist-entry-current');
-                                if (currentEntry) {
-                                    const artistEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-artist');
-                                    const songEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-song');
-                                    if (songEl && songEl.textContent.trim()) {
-                                        trackTitle = songEl.textContent.trim();
-                                        trackArtist = artistEl ? artistEl.textContent.trim() : '';
-                                    }
+                            const currentEntry = doc.querySelector('.audiolivestreamplayer-playlist-entry.-audiolivestreamplayer-playlist-entry-current, .audiolivestreamplayer-playlist-entry-current');
+                            if (currentEntry) {
+                                const artistEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-artist');
+                                const songEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-song');
+                                if (songEl && songEl.textContent.trim()) {
+                                    trackTitle = songEl.textContent.trim();
+                                    trackArtist = artistEl ? artistEl.textContent.trim() : '';
                                 }
                             }
 
-                            if (!hostImageUrl) {
-                                const hostImg = doc.querySelector('.audiolivestreamplayer-player-image');
-                                if (hostImg && hostImg.getAttribute('src')) {
-                                    const src = hostImg.getAttribute('src');
-                                    hostImageUrl = src.startsWith('http') ? src : `https://www.bremeneins.de${src}`;
-                                }
+                            const hostImg = doc.querySelector('.audiolivestreamplayer-player-image');
+                            if (hostImg && hostImg.getAttribute('src')) {
+                                const src = hostImg.getAttribute('src');
+                                hostImageUrl = src.startsWith('http') ? src : `https://www.bremeneins.de${src}`;
                             }
                         } catch (_) {}
                     }
 
+                    // 2. Eski koddaki Bremen Eins JSON Playlist
+                    if (!trackTitle && playlistRaw) {
+                        try {
+                            const data = JSON.parse(playlistRaw);
+                            const list = Array.isArray(data) ? data : (data.items || data.playlist || []);
+                            if (list.length > 0) {
+                                const latest = list[0];
+                                trackTitle = (latest.title || latest.track || latest.song || '').trim();
+                                trackArtist = (latest.artist || latest.interpret || '').trim();
+                                if (latest.cover || latest.image) coverUrl = latest.cover || latest.image;
+                            }
+                        } catch (_) {}
+                    }
+
+                    // 3. Eski koddaki r.jina.ai Markdown ayrıştırma (Jetzt läuft: bloğu)
                     if ((!trackTitle || programTitle === getCurrentProgramName('bremen')) && jinaRaw) {
                         const progMatch = jinaRaw.match(/###\s+([^\n]+?)\s+mit\s+\[([^\]]+)\]/i);
                         if (progMatch) {
@@ -942,32 +963,35 @@
                         }
                     }
 
-                    if (!trackTitle && orbBremenRaw) {
-                        const orbLines = orbBremenRaw
+                    // 4. Titelsuche-112 yedeği (sadece üstteki kaynaklar boşsa)
+                    if (!trackTitle && titelJinaRaw) {
+                        const lines = titelJinaRaw
                             .split('\n')
                             .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
-                            .filter(Boolean);
-                        const liveIdx = orbLines.findIndex(l => /^live$/i.test(l));
-                        if (liveIdx !== -1 && orbLines[liveIdx + 1]) {
-                            const candLine = orbLines[liveIdx + 1];
-                            const dashIdx = candLine.indexOf(' - ');
-                            if (dashIdx > 1 && candLine.length < 140) {
-                                trackArtist = candLine.slice(0, dashIdx).trim();
-                                trackTitle = candLine.slice(dashIdx + 3).trim();
+                            .filter(l => l.length > 2 && !isUiNoiseLine(l));
+                        for (const line of lines) {
+                            if (/bremen eins|titelsuche|suche|impressum|datenschutz/i.test(line)) continue;
+                            const dashIdx = line.indexOf(' - ');
+                            if (dashIdx > 1 && dashIdx < 70 && line.length < 150) {
+                                trackArtist = line.slice(0, dashIdx).trim();
+                                trackTitle = line.slice(dashIdx + 3).trim();
+                                break;
                             }
                         }
                     }
 
+                    // 5. Eski koddaki ICY StreamTitle yedeği
                     if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('bremen eins')) {
-                        const dashIdx = icyTitle.indexOf(' - ');
-                        if (dashIdx > 1) {
-                            trackArtist = icyTitle.slice(0, dashIdx).trim();
-                            trackTitle = icyTitle.slice(dashIdx + 3).trim();
+                        const parts = icyTitle.split(' - ');
+                        if (parts.length > 1) {
+                            trackArtist = parts[0].trim();
+                            trackTitle = parts.slice(1).join(' - ').trim();
                         } else {
                             trackTitle = icyTitle;
                         }
                     }
 
+                    // Şarkı yoksa yedek olarak sunucu fotoğrafını kullan
                     if (!trackTitle && hostImageUrl) {
                         coverUrl = hostImageUrl;
                     }
@@ -975,7 +999,7 @@
                     const [tiData, streamAbcChannelRaw, krJinaRaw, icyTitle] = await Promise.all([
                         fetchTuneInJsonp('s14992'),
                         fetchWithCorsFallback('https://api.streamabc.net/metadata/channel/klassikr-live.json'),
-                        fetchJinaFresh('https://www.klassikradio.de/'),
+                        fetchJinaFresh('http://www.klassikradio.de/'),
                         fetchIcyMetadata(station.streams[1])
                     ]);
 
@@ -1017,25 +1041,25 @@
                                 .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
                                 .filter(l => l.length > 2 && !isUiNoiseLine(l));
 
-                            const krIdx = lines.findIndex(l => l.toLowerCase().includes('klassik radio - deutschland national') || l.toLowerCase() === 'klassik radio');
+                            const krIdx = lines.findIndex(l => l.toLowerCase() === 'klassik radio');
                             if (krIdx !== -1 && lines[krIdx + 1]) {
-                                const candArtist = lines[krIdx + 1];
-                                const candTitle = lines[krIdx + 2] || '';
-                                if (candTitle && !/werbefrei|diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candTitle)) {
-                                    trackArtist = candArtist;
+                                const candTitle = lines[krIdx + 1];
+                                const candArtist = lines[krIdx + 2] || '';
+                                if (!/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candTitle)) {
                                     trackTitle = candTitle;
-                                } else if (!/werbefrei|diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candArtist)) {
-                                    trackTitle = candArtist;
+                                    if (candArtist && !/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candArtist)) {
+                                        trackArtist = candArtist;
+                                    }
                                 }
                             }
                         }
                     }
 
                     if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('klassik radio')) {
-                        const dashIdx = icyTitle.indexOf(' - ');
-                        if (dashIdx > 1) {
-                            trackArtist = icyTitle.slice(0, dashIdx).trim();
-                            trackTitle = icyTitle.slice(dashIdx + 3).trim();
+                        const parts = icyTitle.split(' - ');
+                        if (parts.length > 1) {
+                            trackArtist = parts[0].trim();
+                            trackTitle = parts.slice(1).join(' - ').trim();
                         } else {
                             trackTitle = icyTitle;
                         }
@@ -1045,8 +1069,8 @@
                         fetchNovaNuData(),
                         fetchShoutcastJsonp('https://mediaserv68.live-streams.nl:8070'),
                         fetchShoutcastJsonp('https://server-51.stream-server.nl:18427'),
-                        fetchJinaFresh('https://nederlandseradio.nl/nova-classic-rock/'),
-                        fetchJinaFresh('https://onlineradiobox.com/nl/novaclassicrock/playlist/'),
+                        fetchJinaFresh('http://nederlandseradio.nl/nova-classic-rock/'),
+                        fetchJinaFresh('http://onlineradiobox.com/nl/novaclassicrock/playlist/'),
                         fetchTuneInJsonp('s96144')
                     ]);
 
@@ -1064,10 +1088,10 @@
                     if (!trackTitle) {
                         const scRaw = scJsonp1 || scJsonp2;
                         if (scRaw && !/nova classic rock/i.test(scRaw)) {
-                            const dashIdx = scRaw.indexOf(' - ');
-                            if (dashIdx > 1) {
-                                trackArtist = scRaw.slice(0, dashIdx).trim();
-                                trackTitle = scRaw.slice(dashIdx + 3).trim();
+                            const parts = scRaw.split(/\s+[-–]\s+/);
+                            if (parts.length >= 2) {
+                                trackArtist = parts[0].trim();
+                                trackTitle = parts.slice(1).join(' - ').trim();
                             } else {
                                 trackTitle = scRaw;
                             }
@@ -1075,15 +1099,13 @@
                     }
 
                     if (!trackTitle && nederlandJinaRaw) {
-                        const lines = nederlandJinaRaw
-                            .split('\n')
-                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
-                            .filter(Boolean);
+                        const lines = nederlandJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
                         const liveIdx = lines.findIndex(l => /^live$/i.test(l));
                         if (liveIdx > 0) {
                             for (let i = liveIdx - 1; i >= Math.max(0, liveIdx - 5); i--) {
-                                const m = lines[i].match(/^(.+?)\s+-\s+(.+?)(?:\s+from the\s+(\d{4})\s+album\s+(.+))?$/i);
-                                if (m && m[1].length < 80 && m[2].length < 100) {
+                                const cleaned = lines[i].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+                                const m = cleaned.match(/^(.+?)\s+-\s+(.+?)(?:\s+from the\s+(\d{4})\s+album\s+(.+))?$/i);
+                                if (m && m[1].length < 80 && m[2].length < 100 && !/radio station|listening to|switching/i.test(cleaned)) {
                                     trackArtist = m[1].trim();
                                     trackTitle = m[2].trim();
                                     if (m[4] || m[3]) {
@@ -1096,22 +1118,14 @@
                     }
 
                     if (!trackTitle && orbJinaRaw) {
-                        const orbLines = orbJinaRaw
-                            .split('\n')
-                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
-                            .filter(Boolean);
+                        const orbLines = orbJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
                         const liveOrbIdx = orbLines.findIndex(l => /^live$/i.test(l));
                         if (liveOrbIdx !== -1 && orbLines[liveOrbIdx + 1]) {
-                            const candLine = orbLines[liveOrbIdx + 1];
-                            const dashIdx = candLine.indexOf(' - ');
-                            if (
-                                dashIdx > 1 &&
-                                dashIdx < 70 &&
-                                candLine.length < 140 &&
-                                !/radio station|listening to|switching|knob|virtually/i.test(candLine)
-                            ) {
-                                trackArtist = candLine.slice(0, dashIdx).trim();
-                                trackTitle = candLine.slice(dashIdx + 3).trim();
+                            const cand = orbLines[liveOrbIdx + 1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+                            const dashIdx = cand.indexOf(' - ');
+                            if (dashIdx > 1 && dashIdx < 70 && cand.length < 140 && !/radio station|listening to|switching/i.test(cand)) {
+                                trackArtist = cand.slice(0, dashIdx).trim();
+                                trackTitle = cand.slice(dashIdx + 3).trim();
                             }
                         }
                     }
@@ -1125,7 +1139,6 @@
                     }
                 }
 
-                // Albüm kapağı ara
                 currentFallbackCover = '';
                 if (trackTitle) {
                     const isGenericArtist = !trackArtist || trackArtist === station.slogan || trackArtist === station.name;
@@ -1142,16 +1155,13 @@
                     lastKnownTracks[requestedStationKey] = {
                         programTitle,
                         trackTitle,
-                        trackArtist,
+                        trackArtist: trackArtist || station.slogan,
                         coverUrl,
                         savedAt: Date.now()
                     };
-                } else if (
-                    lastKnownTracks[requestedStationKey] &&
-                    (Date.now() - lastKnownTracks[requestedStationKey].savedAt) < 5 * 60 * 1000
-                ) {
+                } else if (lastKnownTracks[requestedStationKey] && (Date.now() - lastKnownTracks[requestedStationKey].savedAt) < 5 * 60 * 1000) {
                     const cached = lastKnownTracks[requestedStationKey];
-                    programTitle = cached.programTitle || programTitle;
+                    programTitle = cached.programTitle;
                     trackTitle = cached.trackTitle;
                     trackArtist = cached.trackArtist;
                     coverUrl = cached.coverUrl;
@@ -1245,7 +1255,7 @@
 
             npStationBadge.textContent = station.badgeName;
             npProgram.textContent = getCurrentProgramName(stationKey);
-            npTrack.textContent = 'Canlı parça bilgisi alınıyor...';
+            npTrack.textContent = 'Yayın bilgisi alınıyor...';
             npArtist.textContent = station.slogan;
             npCoverImg.classList.add('hidden');
             npFallbackVisual.classList.remove('hidden');
@@ -1450,6 +1460,7 @@
             } catch (_) {}
         }
 
+        // İlk yükleme ve 15 saniyede bir otomatik canlı parça güncellemesi
         selectStation('bremen', false);
         nowPlayingInterval = setInterval(() => fetchNowPlaying(false), 15000);
     </script>
