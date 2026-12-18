@@ -52,7 +52,6 @@
             user-select: none;
         }
 
-        /* Özel Ses Kaydırıcısı */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -79,7 +78,6 @@
             transform: scale(1.15);
         }
 
-        /* Ekolayzır Animasyonu */
         @keyframes eqBar {
             0%, 100% { height: 6px; }
             50% { height: 22px; }
@@ -146,7 +144,7 @@
                 <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">Der Sound meines...</span>
             </button>
 
-            <!-- Klassik Radio Kartı (Beyaz Tema) -->
+            <!-- Klassik Radio Kartı -->
             <button id="card-klassik" type="button" onclick="selectStation('klassik', true)"
                 class="group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
                 <div class="w-full flex items-center justify-between mb-2.5">
@@ -169,7 +167,7 @@
                 <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">zum Entspannen &amp;...</span>
             </button>
 
-            <!-- Nova Classic Rock Kartı (Turuncu Tema & Orijinal Logo) -->
+            <!-- Nova Classic Rock Kartı -->
             <button id="card-nova" type="button" onclick="selectStation('nova', true)"
                 class="group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
                 <div class="w-full flex items-center justify-between mb-2.5">
@@ -191,27 +189,20 @@
 
         <!-- Ana Oynatıcı Kartı -->
         <section id="player-card" class="relative overflow-hidden rounded-3xl bg-slate-900/95 border border-slate-800/90 p-5 sm:p-6 shadow-2xl transition-all duration-300">
-            <!-- Arka Plan Yumuşak Parlama -->
             <div id="ambient-glow" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-[#a3cf28]/15 blur-3xl transition-colors duration-500"></div>
 
             <div class="relative flex flex-col items-center text-center">
-                <!-- Büyük Kanal Logosu -->
-                <div id="hero-logo-box" class="w-24 h-24 rounded-3xl bg-[#9ec925] flex items-center justify-center shadow-xl mb-4 transition-all duration-300 overflow-hidden">
-                    <!-- JS ile doldurulur -->
-                </div>
+                <div id="hero-logo-box" class="w-24 h-24 rounded-3xl bg-[#9ec925] flex items-center justify-center shadow-xl mb-4 transition-all duration-300 overflow-hidden"></div>
 
-                <!-- Frekans / Tür Etiketi -->
                 <span id="station-tag" class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 text-[11px] font-semibold text-slate-300 tracking-wide mb-2">
                     Radio Bremen • 93.8 FM
                 </span>
 
-                <!-- Kanal Adı ve Slogan -->
                 <h2 id="station-title" class="text-2xl font-extrabold text-white tracking-tight">Bremen Eins</h2>
                 <p id="station-subtitle" class="text-xs text-slate-400 mt-0.5 mb-5">Der Sound meines Lebens</p>
 
-                <!-- Şu An Çalıyor / Program & Parça Kartı -->
+                <!-- Şu An Çalıyor Kartı -->
                 <div class="w-full rounded-2xl bg-slate-950/80 border border-slate-800/90 p-3.5 mb-5 text-left flex items-center gap-3.5 shadow-inner">
-                    <!-- Albüm Kapağı / Yedek İkon -->
                     <div class="relative w-16 h-16 rounded-xl bg-slate-800/90 border border-slate-700/60 overflow-hidden shrink-0 flex items-center justify-center">
                         <img id="np-cover-img" src="" alt="Albüm Kapağı" class="hidden w-full h-full object-cover"
                              onerror="handleCoverImgError()">
@@ -223,7 +214,6 @@
                         </div>
                     </div>
 
-                    <!-- Program, Şarkı ve Sanatçı Bilgileri -->
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-2 mb-0.5">
                             <div class="flex items-center gap-1.5 min-w-0">
@@ -238,13 +228,8 @@
                             </button>
                         </div>
 
-                        <!-- Yayın Programı / Albüm & Yıl -->
                         <p id="np-program" class="text-[11px] font-semibold text-[#b5dc4a] truncate">Der Nachmittag</p>
-
-                        <!-- Çalan Şarkı / Eser Adı -->
                         <p id="np-track" class="text-sm font-bold text-white truncate mt-0.5">Yayın bilgisi yükleniyor...</p>
-
-                        <!-- Sanatçı / Besteci -->
                         <p id="np-artist" class="text-xs text-slate-400 truncate mt-0.5">Der Sound meines Lebens</p>
                     </div>
                 </div>
@@ -324,7 +309,7 @@
             <button type="button" onclick="hideMessage()" class="text-rose-300 hover:text-white font-bold px-1.5">✕</button>
         </div>
 
-        <!-- Alt Bilgi / Geliştirici İmzası & Telif Notu -->
+        <!-- Alt Bilgi -->
         <footer class="pt-1 pb-2 text-center space-y-1">
             <p class="text-[11px] font-medium tracking-wide text-slate-500">
                 Developed by <span class="text-slate-400 font-semibold">Tolga Balkan</span>
@@ -343,7 +328,6 @@
         const STATION_ORDER = ['bremen', 'klassik', 'nova'];
         let novaOriginalLogoUrl = 'https://www.novaclassicrock.nl/images/banner.png';
 
-        // Radyo İstasyonları Yapılandırması
         const STATIONS = {
             bremen: {
                 key: 'bremen',
@@ -412,7 +396,6 @@
             }
         };
 
-        // Durum Değişkenleri
         let currentStationKey = 'bremen';
         let currentStreamIndex = 0;
         let isPlaying = false;
@@ -420,6 +403,7 @@
         let lastVolume = 0.85;
         let fetchRequestId = 0;
         let currentFallbackCover = '';
+        const lastKnownTracks = {};
         let nowPlayingInterval = null;
         let sleepInterval = null;
         let sleepRemainingSeconds = 0;
@@ -480,7 +464,6 @@
             return '';
         }
 
-        // DOM Referansları
         const audio = document.getElementById('radio-audio');
         const statusDot = document.getElementById('status-dot');
         const statusText = document.getElementById('status-text');
@@ -490,7 +473,6 @@
         const badgeBremen = document.getElementById('badge-bremen');
         const badgeKlassik = document.getElementById('badge-klassik');
         const badgeNova = document.getElementById('badge-nova');
-        const novaCardLogo = document.getElementById('nova-card-logo');
         const heroLogoBox = document.getElementById('hero-logo-box');
         const ambientGlow = document.getElementById('ambient-glow');
         const stationTag = document.getElementById('station-tag');
@@ -518,7 +500,6 @@
 
         audio.volume = lastVolume;
 
-        // Saate göre yedek yayın kuşağı adı
         function getCurrentProgramName(stationKey) {
             const hour = new Date().getHours();
             if (stationKey === 'bremen') {
@@ -540,40 +521,52 @@
             }
         }
 
-        // Çoklu CORS Proxy ile hızlı paralel metin/JSON çekme
+        // Doğrudan ve Proxy destekli güvenilir metin/JSON çekici
         async function fetchWithCorsFallback(targetUrl) {
-            const sep = targetUrl.includes('?') ? '&' : '?';
-            const bustedUrl = `${targetUrl}${sep}_cb=${Date.now()}`;
             const candidates = [
                 { url: targetUrl, type: 'text' },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(bustedUrl)}`, type: 'allorigins' },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(bustedUrl)}`, type: 'text' },
-                { url: `https://corsproxy.io/?${encodeURIComponent(bustedUrl)}`, type: 'text' }
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, type: 'allorigins' },
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, type: 'text' },
+                { url: `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, type: 'text' }
             ];
 
-            const attempts = candidates.map(async (c) => {
+            for (const c of candidates) {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 4500);
+                const timer = setTimeout(() => controller.abort(), 3500);
                 try {
                     const res = await fetch(c.url, { signal: controller.signal, cache: 'no-store' });
                     clearTimeout(timer);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    if (!res.ok) continue;
                     let text = await res.text();
                     if (c.type === 'allorigins') {
                         const parsed = JSON.parse(text);
                         text = parsed && parsed.contents ? parsed.contents : '';
                     }
-                    if (text && text.trim().length > 10) return text;
-                    throw new Error('Empty');
-                } catch (err) {
+                    if (text && text.trim().length > 20 && !/<title>Just a moment/i.test(text)) {
+                        return text;
+                    }
+                } catch (_) {
                     clearTimeout(timer);
-                    throw err;
                 }
-            });
+            }
+            return null;
+        }
 
+        // r.jina.ai üzerinden temiz metin çekici
+        async function fetchJinaFresh(targetUrl) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
             try {
-                return await Promise.any(attempts);
+                const res = await fetch(`https://r.jina.ai/${targetUrl}`, {
+                    signal: controller.signal,
+                    cache: 'no-store'
+                });
+                clearTimeout(timer);
+                if (!res.ok) return null;
+                const text = await res.text();
+                return text && text.trim().length > 30 ? text : null;
             } catch (_) {
+                clearTimeout(timer);
                 return null;
             }
         }
@@ -581,7 +574,7 @@
         // ICY StreamTitle Canlı Metadata Okuyucu
         async function fetchIcyMetadata(streamUrl) {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 4000);
+            const timer = setTimeout(() => controller.abort(), 3500);
             try {
                 const res = await fetch(streamUrl, {
                     headers: { 'Icy-MetaData': '1' },
@@ -623,15 +616,12 @@
             return '';
         }
 
-        // CORS engeline takılmayan JSONP TuneIn Canlı Yayın Sorgusu
+        // TuneIn JSONP
         function fetchTuneInJsonp(stationId) {
             return new Promise((resolve) => {
                 const cbName = 'tiCb_' + stationId + '_' + Math.floor(Math.random() * 1000000);
                 const script = document.createElement('script');
-                const timer = setTimeout(() => {
-                    cleanup();
-                    resolve(null);
-                }, 4500);
+                const timer = setTimeout(() => { cleanup(); resolve(null); }, 4000);
 
                 function cleanup() {
                     clearTimeout(timer);
@@ -639,29 +629,19 @@
                     if (script.parentNode) script.parentNode.removeChild(script);
                 }
 
-                window[cbName] = (data) => {
-                    cleanup();
-                    resolve(data);
-                };
-
-                script.onerror = () => {
-                    cleanup();
-                    resolve(null);
-                };
+                window[cbName] = (data) => { cleanup(); resolve(data); };
+                script.onerror = () => { cleanup(); resolve(null); };
                 script.src = `https://opml.radiotime.com/Describe.ashx?id=${stationId}&render=json&callback=${cbName}&_=${Date.now()}`;
                 document.head.appendChild(script);
             });
         }
 
-        // Shoutcast JSONP Stats Sorgusu (CORS engeline takılmaz)
+        // Shoutcast JSONP Stats Sorgusu
         function fetchShoutcastJsonp(baseUrl) {
             return new Promise((resolve) => {
                 const cbName = 'scCb_' + Math.floor(Math.random() * 1000000);
                 const script = document.createElement('script');
-                const timer = setTimeout(() => {
-                    cleanup();
-                    resolve('');
-                }, 4500);
+                const timer = setTimeout(() => { cleanup(); resolve(''); }, 4000);
 
                 function cleanup() {
                     clearTimeout(timer);
@@ -677,76 +657,10 @@
                         resolve('');
                     }
                 };
-
-                script.onerror = () => {
-                    cleanup();
-                    resolve('');
-                };
+                script.onerror = () => { cleanup(); resolve(''); };
                 script.src = `${baseUrl}/stats?sid=1&json=1&callback=${cbName}&_=${Date.now()}`;
                 document.head.appendChild(script);
             });
-        }
-
-        // Shoutcast / Icecast Doğrudan HTTPS Sunucu Metadata Okuyucu
-        async function fetchNovaStreamServerTrack() {
-            const endpoints = [
-                'https://mediaserv68.live-streams.nl:8070/stats?sid=1&json=1',
-                'https://server-51.stream-server.nl:18427/stats?sid=1&json=1',
-                'https://mediaserv68.live-streams.nl:8070/7.html',
-                'https://server-51.stream-server.nl:18427/7.html',
-                'https://mediaserv68.live-streams.nl:8070/status-json.xsl',
-                'https://server-51.stream-server.nl:18427/status-json.xsl'
-            ];
-
-            const attempts = endpoints.map(async (ep) => {
-                const sep = ep.includes('?') ? '&' : '?';
-                const target = `${ep}${sep}_=${Date.now()}`;
-                const raw = await fetchWithCorsFallback(target);
-                if (!raw) throw new Error('Empty');
-
-                let songTitle = '';
-                if (raw.trim().startsWith('{')) {
-                    try {
-                        const j = JSON.parse(raw);
-                        if (j.songtitle) songTitle = j.songtitle;
-                        else if (j.icestats && j.icestats.source) {
-                            const src = Array.isArray(j.icestats.source) ? j.icestats.source[0] : j.icestats.source;
-                            if (src && (src.title || src.yp_currently_playing)) {
-                                songTitle = src.title || src.yp_currently_playing;
-                            }
-                        }
-                    } catch (_) {}
-                }
-
-                if (!songTitle && /7\.html/.test(ep)) {
-                    const bodyMatch = raw.match(/<body[^>]*>([^<]+)<\/body>/i);
-                    const line = bodyMatch ? bodyMatch[1] : raw.replace(/<[^>]+>/g, '');
-                    const parts = line.split(',');
-                    if (parts.length >= 7) {
-                        songTitle = parts.slice(6).join(',').trim();
-                    }
-                }
-
-                songTitle = (songTitle || '').trim();
-                if (!songTitle || /nova classic rock|offline|stream/i.test(songTitle)) {
-                    throw new Error('Invalid song title');
-                }
-
-                const dashParts = songTitle.split(/\s+[-–]\s+/);
-                if (dashParts.length >= 2) {
-                    return {
-                        artist: dashParts[0].trim(),
-                        title: dashParts.slice(1).join(' - ').trim()
-                    };
-                }
-                return { artist: '', title: songTitle };
-            });
-
-            try {
-                return await Promise.any(attempts);
-            } catch (_) {
-                return null;
-            }
         }
 
         // Deezer JSONP Albüm Kapağı Arama
@@ -755,10 +669,7 @@
                 if (!query) return resolve('');
                 const cbName = 'dzCb_' + Math.floor(Math.random() * 1000000);
                 const script = document.createElement('script');
-                const timer = setTimeout(() => {
-                    cleanup();
-                    resolve('');
-                }, 4000);
+                const timer = setTimeout(() => { cleanup(); resolve(''); }, 3500);
 
                 function cleanup() {
                     clearTimeout(timer);
@@ -777,11 +688,7 @@
                         resolve('');
                     }
                 };
-
-                script.onerror = () => {
-                    cleanup();
-                    resolve('');
-                };
+                script.onerror = () => { cleanup(); resolve(''); };
                 script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&output=jsonp&callback=${cbName}`;
                 document.head.appendChild(script);
             });
@@ -789,14 +696,7 @@
 
         // Nova Classic Rock SAM Broadcaster (nu.html) Ayrıştırıcısı
         function parseNovaNuHtml(raw) {
-            const result = {
-                logoUrl: '',
-                artist: '',
-                title: '',
-                album: '',
-                year: '',
-                cover: ''
-            };
+            const result = { artist: '', title: '', album: '', year: '', cover: '' };
             if (!raw) return result;
 
             try {
@@ -811,7 +711,6 @@
 
                 const fields = ['artist', 'title', 'album', 'year'];
 
-                // 1. HTML tablosundaki alanları oku
                 doc.querySelectorAll('tr').forEach(row => {
                     const cells = [...row.querySelectorAll('td, th')]
                         .map(cell => clean(cell.textContent))
@@ -823,7 +722,6 @@
                     }
                 });
 
-                // 2. HTML etiketlerini temizle ve metni ayrıştır
                 const plain = raw
                     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
                     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
@@ -850,7 +748,6 @@
                     if (value) result[key] = value;
                 });
 
-                // 3. Albüm kapağı
                 const cover = doc.querySelector('#cpPictureMainSong, img[src*="pictures/"]');
                 if (cover && cover.getAttribute('src')) {
                     const src = cover.getAttribute('src').trim();
@@ -863,28 +760,22 @@
             return result;
         }
 
-        // Nova nu.html Doğrulamalı Paralel Kaynak Çekici
         async function fetchNovaNuData() {
             const page = 'https://www.novaclassicrock.nl/samHTMweb/nu.html';
-            const cacheBuster = `?_=${Date.now()}`;
             const sources = [
-                { url: `https://r.jina.ai/https://www.novaclassicrock.nl/samHTMweb/nu.html`, type: 'text' },
                 { url: `https://r.jina.ai/http://www.novaclassicrock.nl/samHTMweb/nu.html`, type: 'text' },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(page + cacheBuster)}`, type: 'allorigins' },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(page + cacheBuster)}`, type: 'text' },
-                { url: `https://corsproxy.io/?${encodeURIComponent(page + cacheBuster)}`, type: 'text' }
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(page)}`, type: 'allorigins' },
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(page)}`, type: 'text' },
+                { url: `https://corsproxy.io/?url=${encodeURIComponent(page)}`, type: 'text' }
             ];
 
-            const attempts = sources.map(async (src) => {
+            for (const src of sources) {
                 const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 5000);
+                const timeout = setTimeout(() => controller.abort(), 4500);
                 try {
-                    const response = await fetch(src.url, {
-                        signal: controller.signal,
-                        cache: 'no-store'
-                    });
+                    const response = await fetch(src.url, { signal: controller.signal, cache: 'no-store' });
                     clearTimeout(timeout);
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    if (!response.ok) continue;
                     let raw = await response.text();
                     if (src.type === 'allorigins') {
                         const wrapped = JSON.parse(raw);
@@ -900,21 +791,13 @@
                     ) {
                         return parsed;
                     }
-                    throw new Error('No track fields');
-                } catch (err) {
+                } catch (_) {
                     clearTimeout(timeout);
-                    throw err;
                 }
-            });
-
-            try {
-                return await Promise.any(attempts);
-            } catch (_) {
-                return null;
             }
+            return null;
         }
 
-        // Klassik Radio JSON ayrıştırıcı
         function extractKlassikTrack(obj, depth = 0) {
             if (!obj || typeof obj !== 'object' || depth > 4) return null;
             if (Array.isArray(obj)) {
@@ -937,7 +820,6 @@
             return null;
         }
 
-        // Gürültü/UI metin filtresi
         function isUiNoiseLine(line) {
             if (!line) return true;
             const lower = line.toLowerCase();
@@ -974,37 +856,37 @@
             let trackArtist = '';
             let coverUrl = '';
 
-            const fetchJinaFresh = async (targetUrl) => {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 5000);
-                try {
-                    const res = await fetch(`https://r.jina.ai/${targetUrl}`, {
-                        signal: controller.signal,
-                        cache: 'no-store'
-                    });
-                    clearTimeout(timer);
-                    return res.ok ? await res.text() : null;
-                } catch (_) {
-                    clearTimeout(timer);
-                    return null;
-                }
-            };
-
             try {
                 if (requestedStationKey === 'bremen') {
-                    const [playlistRaw, pageRaw, jinaRaw, icyTitle] = await Promise.all([
-                        fetchWithCorsFallback('https://www.bremeneins.de/playlist-102~_format-json.json'),
+                    const [rbApiRaw, playlistHtmlRaw, pageRaw, jinaRaw, orbBremenRaw, icyTitle] = await Promise.all([
+                        fetchWithCorsFallback('https://www.radiobremen.de/apps/php/ard/playlist.php?station=bremeneins'),
+                        fetchWithCorsFallback('https://www.bremeneins.de/playlist-102.html'),
                         fetchWithCorsFallback('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
-                        fetchJinaFresh('http://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
+                        fetchJinaFresh('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
+                        fetchJinaFresh('https://onlineradiobox.com/de/bremeneins/playlist/'),
                         fetchIcyMetadata(station.streams[0])
                     ]);
 
                     if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
                     let hostImageUrl = '';
-                    if (pageRaw) {
+                    if (rbApiRaw) {
                         try {
-                            const doc = new DOMParser().parseFromString(pageRaw, 'text/html');
+                            const rbData = JSON.parse(rbApiRaw);
+                            const items = Array.isArray(rbData) ? rbData : (rbData.items || rbData.playlist || rbData.songs || []);
+                            if (items.length > 0) {
+                                const cur = items[0];
+                                trackTitle = (cur.title || cur.song || cur.track || '').trim();
+                                trackArtist = (cur.artist || cur.interpret || '').trim();
+                                if (cur.cover || cur.image) coverUrl = cur.cover || cur.image;
+                            }
+                        } catch (_) {}
+                    }
+
+                    for (const htmlSource of [pageRaw, playlistHtmlRaw]) {
+                        if (!htmlSource) continue;
+                        try {
+                            const doc = new DOMParser().parseFromString(htmlSource, 'text/html');
                             const bTitleEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-text, .audiolivestreamplayer-broadcast-title-text');
                             const bAddonEl = doc.querySelector('#audiolivestreamplayer .audiolivestreamplayer-broadcast-title-addon, .audiolivestreamplayer-broadcast-title-addon');
                             if (bTitleEl && bTitleEl.textContent.trim()) {
@@ -1013,33 +895,24 @@
                                 programTitle = addonP ? `${mainP} ${addonP}` : mainP;
                             }
 
-                            const currentEntry = doc.querySelector('.audiolivestreamplayer-playlist-entry.-audiolivestreamplayer-playlist-entry-current, .audiolivestreamplayer-playlist-entry-current');
-                            if (currentEntry) {
-                                const artistEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-artist');
-                                const songEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-song');
-                                if (songEl && songEl.textContent.trim()) {
-                                    trackTitle = songEl.textContent.trim();
-                                    trackArtist = artistEl ? artistEl.textContent.trim() : '';
+                            if (!trackTitle) {
+                                const currentEntry = doc.querySelector('.audiolivestreamplayer-playlist-entry.-audiolivestreamplayer-playlist-entry-current, .audiolivestreamplayer-playlist-entry-current');
+                                if (currentEntry) {
+                                    const artistEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-artist');
+                                    const songEl = currentEntry.querySelector('.audiolivestreamplayer-playlist-song');
+                                    if (songEl && songEl.textContent.trim()) {
+                                        trackTitle = songEl.textContent.trim();
+                                        trackArtist = artistEl ? artistEl.textContent.trim() : '';
+                                    }
                                 }
                             }
 
-                            const hostImg = doc.querySelector('.audiolivestreamplayer-player-image');
-                            if (hostImg && hostImg.getAttribute('src')) {
-                                const src = hostImg.getAttribute('src');
-                                hostImageUrl = src.startsWith('http') ? src : `https://www.bremeneins.de${src}`;
-                            }
-                        } catch (_) {}
-                    }
-
-                    if (!trackTitle && playlistRaw) {
-                        try {
-                            const data = JSON.parse(playlistRaw);
-                            const list = Array.isArray(data) ? data : (data.items || data.playlist || []);
-                            if (list.length > 0) {
-                                const latest = list[0];
-                                trackTitle = (latest.title || latest.track || latest.song || '').trim();
-                                trackArtist = (latest.artist || latest.interpret || '').trim();
-                                if (latest.cover || latest.image) coverUrl = latest.cover || latest.image;
+                            if (!hostImageUrl) {
+                                const hostImg = doc.querySelector('.audiolivestreamplayer-player-image');
+                                if (hostImg && hostImg.getAttribute('src')) {
+                                    const src = hostImg.getAttribute('src');
+                                    hostImageUrl = src.startsWith('http') ? src : `https://www.bremeneins.de${src}`;
+                                }
                             }
                         } catch (_) {}
                     }
@@ -1069,11 +942,27 @@
                         }
                     }
 
+                    if (!trackTitle && orbBremenRaw) {
+                        const orbLines = orbBremenRaw
+                            .split('\n')
+                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
+                            .filter(Boolean);
+                        const liveIdx = orbLines.findIndex(l => /^live$/i.test(l));
+                        if (liveIdx !== -1 && orbLines[liveIdx + 1]) {
+                            const candLine = orbLines[liveIdx + 1];
+                            const dashIdx = candLine.indexOf(' - ');
+                            if (dashIdx > 1 && candLine.length < 140) {
+                                trackArtist = candLine.slice(0, dashIdx).trim();
+                                trackTitle = candLine.slice(dashIdx + 3).trim();
+                            }
+                        }
+                    }
+
                     if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('bremen eins')) {
-                        const parts = icyTitle.split(' - ');
-                        if (parts.length > 1) {
-                            trackArtist = parts[0].trim();
-                            trackTitle = parts.slice(1).join(' - ').trim();
+                        const dashIdx = icyTitle.indexOf(' - ');
+                        if (dashIdx > 1) {
+                            trackArtist = icyTitle.slice(0, dashIdx).trim();
+                            trackTitle = icyTitle.slice(dashIdx + 3).trim();
                         } else {
                             trackTitle = icyTitle;
                         }
@@ -1086,7 +975,7 @@
                     const [tiData, streamAbcChannelRaw, krJinaRaw, icyTitle] = await Promise.all([
                         fetchTuneInJsonp('s14992'),
                         fetchWithCorsFallback('https://api.streamabc.net/metadata/channel/klassikr-live.json'),
-                        fetchJinaFresh('http://www.klassikradio.de/'),
+                        fetchJinaFresh('https://www.klassikradio.de/'),
                         fetchIcyMetadata(station.streams[1])
                     ]);
 
@@ -1128,35 +1017,34 @@
                                 .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
                                 .filter(l => l.length > 2 && !isUiNoiseLine(l));
 
-                            const krIdx = lines.findIndex(l => l.toLowerCase() === 'klassik radio');
+                            const krIdx = lines.findIndex(l => l.toLowerCase().includes('klassik radio - deutschland national') || l.toLowerCase() === 'klassik radio');
                             if (krIdx !== -1 && lines[krIdx + 1]) {
-                                const candTitle = lines[krIdx + 1];
-                                const candArtist = lines[krIdx + 2] || '';
-                                if (!/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candTitle)) {
+                                const candArtist = lines[krIdx + 1];
+                                const candTitle = lines[krIdx + 2] || '';
+                                if (candTitle && !/werbefrei|diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candTitle)) {
+                                    trackArtist = candArtist;
                                     trackTitle = candTitle;
-                                    if (candArtist && !/diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candArtist)) {
-                                        trackArtist = candArtist;
-                                    }
+                                } else if (!/werbefrei|diesen sender|nachrichten|sender merken|lautstärke|info|live/i.test(candArtist)) {
+                                    trackTitle = candArtist;
                                 }
                             }
                         }
                     }
 
                     if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('klassik radio')) {
-                        const parts = icyTitle.split(' - ');
-                        if (parts.length > 1) {
-                            trackArtist = parts[0].trim();
-                            trackTitle = parts.slice(1).join(' - ').trim();
+                        const dashIdx = icyTitle.indexOf(' - ');
+                        if (dashIdx > 1) {
+                            trackArtist = icyTitle.slice(0, dashIdx).trim();
+                            trackTitle = icyTitle.slice(dashIdx + 3).trim();
                         } else {
                             trackTitle = icyTitle;
                         }
                     }
                 } else if (requestedStationKey === 'nova') {
-                    const [nuData, scJsonp1, scJsonp2, streamSrvTrack, nederlandJinaRaw, orbJinaRaw, tiData] = await Promise.all([
+                    const [nuData, scJsonp1, scJsonp2, nederlandJinaRaw, orbJinaRaw, tiData] = await Promise.all([
                         fetchNovaNuData(),
                         fetchShoutcastJsonp('https://mediaserv68.live-streams.nl:8070'),
                         fetchShoutcastJsonp('https://server-51.stream-server.nl:18427'),
-                        fetchNovaStreamServerTrack(),
                         fetchJinaFresh('https://nederlandseradio.nl/nova-classic-rock/'),
                         fetchJinaFresh('https://onlineradiobox.com/nl/novaclassicrock/playlist/'),
                         fetchTuneInJsonp('s96144')
@@ -1164,7 +1052,6 @@
 
                     if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
-                    // 1. Öncelik: Nova resmi nu.html sayfası
                     if (nuData) {
                         trackTitle = nuData.title;
                         trackArtist = nuData.artist || '';
@@ -1174,34 +1061,29 @@
                         }
                     }
 
-                    // 2. Öncelik: Shoutcast JSONP (/stats?sid=1&json=1&callback=...)
                     if (!trackTitle) {
                         const scRaw = scJsonp1 || scJsonp2;
                         if (scRaw && !/nova classic rock/i.test(scRaw)) {
-                            const parts = scRaw.split(/\s+[-–]\s+/);
-                            if (parts.length >= 2) {
-                                trackArtist = parts[0].trim();
-                                trackTitle = parts.slice(1).join(' - ').trim();
+                            const dashIdx = scRaw.indexOf(' - ');
+                            if (dashIdx > 1) {
+                                trackArtist = scRaw.slice(0, dashIdx).trim();
+                                trackTitle = scRaw.slice(dashIdx + 3).trim();
                             } else {
                                 trackTitle = scRaw;
                             }
                         }
                     }
 
-                    // 3. Öncelik: Shoutcast / Icecast HTTPS Sunucu (stats / 7.html / status-json.xsl)
-                    if (!trackTitle && streamSrvTrack) {
-                        trackArtist = streamSrvTrack.artist;
-                        trackTitle = streamSrvTrack.title;
-                    }
-
-                    // 4. Öncelik: Nederlandseradio.nl ACRCloud canlı listesi
                     if (!trackTitle && nederlandJinaRaw) {
-                        const lines = nederlandJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
+                        const lines = nederlandJinaRaw
+                            .split('\n')
+                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
+                            .filter(Boolean);
                         const liveIdx = lines.findIndex(l => /^live$/i.test(l));
                         if (liveIdx > 0) {
                             for (let i = liveIdx - 1; i >= Math.max(0, liveIdx - 5); i--) {
                                 const m = lines[i].match(/^(.+?)\s+-\s+(.+?)(?:\s+from the\s+(\d{4})\s+album\s+(.+))?$/i);
-                                if (m) {
+                                if (m && m[1].length < 80 && m[2].length < 100) {
                                     trackArtist = m[1].trim();
                                     trackTitle = m[2].trim();
                                     if (m[4] || m[3]) {
@@ -1213,21 +1095,27 @@
                         }
                     }
 
-                    // 5. Öncelik: OnlineRadioBox canlı playlist
                     if (!trackTitle && orbJinaRaw) {
-                        const orbLines = orbJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
+                        const orbLines = orbJinaRaw
+                            .split('\n')
+                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
+                            .filter(Boolean);
                         const liveOrbIdx = orbLines.findIndex(l => /^live$/i.test(l));
                         if (liveOrbIdx !== -1 && orbLines[liveOrbIdx + 1]) {
-                            const cand = orbLines[liveOrbIdx + 1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
-                            const parts = cand.split(/\s+-\s+/);
-                            if (parts.length >= 2) {
-                                trackArtist = parts[0].trim();
-                                trackTitle = parts.slice(1).join(' - ').trim();
+                            const candLine = orbLines[liveOrbIdx + 1];
+                            const dashIdx = candLine.indexOf(' - ');
+                            if (
+                                dashIdx > 1 &&
+                                dashIdx < 70 &&
+                                candLine.length < 140 &&
+                                !/radio station|listening to|switching|knob|virtually/i.test(candLine)
+                            ) {
+                                trackArtist = candLine.slice(0, dashIdx).trim();
+                                trackTitle = candLine.slice(dashIdx + 3).trim();
                             }
                         }
                     }
 
-                    // 6. Öncelik: TuneIn JSONP
                     if (!trackTitle && tiData && Array.isArray(tiData.body) && tiData.body.length > 0) {
                         const item = tiData.body[0];
                         if (item.current_song && !item.current_song.toLowerCase().includes('nova classic rock')) {
@@ -1237,7 +1125,7 @@
                     }
                 }
 
-                // Albüm kapağı ara (kapak yoksa veya nu.html kapağı bozuksa iTunes + Deezer'dan yedek kapak bul)
+                // Albüm kapağı ara
                 currentFallbackCover = '';
                 if (trackTitle) {
                     const isGenericArtist = !trackArtist || trackArtist === station.slogan || trackArtist === station.name;
@@ -1250,7 +1138,25 @@
 
                 if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
-                // UI Güncelle
+                if (trackTitle) {
+                    lastKnownTracks[requestedStationKey] = {
+                        programTitle,
+                        trackTitle,
+                        trackArtist,
+                        coverUrl,
+                        savedAt: Date.now()
+                    };
+                } else if (
+                    lastKnownTracks[requestedStationKey] &&
+                    (Date.now() - lastKnownTracks[requestedStationKey].savedAt) < 5 * 60 * 1000
+                ) {
+                    const cached = lastKnownTracks[requestedStationKey];
+                    programTitle = cached.programTitle || programTitle;
+                    trackTitle = cached.trackTitle;
+                    trackArtist = cached.trackArtist;
+                    coverUrl = cached.coverUrl;
+                }
+
                 npProgram.textContent = programTitle;
                 if (trackTitle) {
                     npTrack.textContent = trackTitle;
@@ -1277,7 +1183,6 @@
             }
         }
 
-        // Kilit Ekranı / Media Session Güncelleme
         function updateMediaSession(title, artist, artworkUrl) {
             if (!('mediaSession' in navigator)) return;
             try {
@@ -1292,7 +1197,6 @@
             } catch (_) {}
         }
 
-        // İstasyon Seçimi
         function selectStation(stationKey, autoPlay = true) {
             const station = STATIONS[stationKey];
             if (!station) return;
@@ -1329,19 +1233,16 @@
                 playBtn.style.backgroundColor = '#f97316';
             }
 
-            // Ekolayzır renkleri
             document.querySelectorAll('.eq-bar').forEach(bar => {
                 bar.style.backgroundColor = station.accentHex;
             });
 
-            // Hero bilgileri
             heroLogoBox.style.backgroundColor = station.logoBg;
             heroLogoBox.innerHTML = station.getHeroHtml();
             stationTag.textContent = station.tag;
             stationTitle.textContent = station.name;
             stationSubtitle.textContent = station.slogan;
 
-            // Now Playing sıfırla ve hemen yeni kanalın verisini çek
             npStationBadge.textContent = station.badgeName;
             npProgram.textContent = getCurrentProgramName(stationKey);
             npTrack.textContent = 'Canlı parça bilgisi alınıyor...';
@@ -1444,7 +1345,6 @@
             }
         }
 
-        // Ses Kontrolleri
         volumeSlider.addEventListener('input', (e) => {
             const val = Number(e.target.value);
             volumeLabel.textContent = `${val}%`;
@@ -1483,7 +1383,6 @@
             }
         }
 
-        // Uyku Zamanlayıcısı
         function setSleepTimer(minutes) {
             if (sleepInterval) {
                 clearInterval(sleepInterval);
@@ -1551,7 +1450,6 @@
             } catch (_) {}
         }
 
-        // İlk yükleme ve 15 saniyede bir otomatik canlı parça güncellemesi
         selectStation('bremen', false);
         nowPlayingInterval = setInterval(() => fetchNowPlaying(false), 15000);
     </script>
