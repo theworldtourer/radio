@@ -214,7 +214,7 @@
                     <!-- Albüm Kapağı / Yedek İkon -->
                     <div class="relative w-16 h-16 rounded-xl bg-slate-800/90 border border-slate-700/60 overflow-hidden shrink-0 flex items-center justify-center">
                         <img id="np-cover-img" src="" alt="Albüm Kapağı" class="hidden w-full h-full object-cover"
-                             onerror="this.classList.add('hidden'); document.getElementById('np-fallback-visual').classList.remove('hidden');">
+                             onerror="handleCoverImgError()">
                         <div id="np-fallback-visual" class="text-slate-500 flex items-center justify-center">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="9"/>
@@ -419,9 +419,66 @@
         let isMuted = false;
         let lastVolume = 0.85;
         let fetchRequestId = 0;
+        let currentFallbackCover = '';
         let nowPlayingInterval = null;
         let sleepInterval = null;
         let sleepRemainingSeconds = 0;
+
+        function handleCoverImgError() {
+            if (currentFallbackCover && npCoverImg.src !== currentFallbackCover) {
+                const nextUrl = currentFallbackCover;
+                currentFallbackCover = '';
+                npCoverImg.src = nextUrl;
+            } else {
+                npCoverImg.classList.add('hidden');
+                npFallbackVisual.classList.remove('hidden');
+            }
+        }
+
+        function cleanTrackQueryPart(str) {
+            return (str || '')
+                .replace(/\s*\([^)]*\)/g, '')
+                .replace(/\s*\[[^\]]*\]/g, '')
+                .replace(/\s+from the\s+\d{4}\s+album.*$/i, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        async function findBestAlbumCover(trackTitle, trackArtist, isGenericArtist) {
+            const cleanTitle = cleanTrackQueryPart(trackTitle) || trackTitle;
+            const cleanArtist = isGenericArtist ? '' : (cleanTrackQueryPart(trackArtist) || trackArtist);
+            const searchQuery = cleanArtist ? `${cleanArtist} ${cleanTitle}` : cleanTitle;
+
+            try {
+                const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=5`);
+                if (itunesRes.ok) {
+                    const itunesData = await itunesRes.json();
+                    if (itunesData.results && itunesData.results.length > 0) {
+                        const normTitle = cleanTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+                        const normArtist = cleanArtist.toLowerCase().replace(/[^a-z0-9]/g, '');
+                        const bestMatch = itunesData.results.find(item => {
+                            const itemTrack = cleanTrackQueryPart(item.trackName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                            const itemArtist = cleanTrackQueryPart(item.artistName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                            const titleOk = itemTrack.includes(normTitle) || normTitle.includes(itemTrack);
+                            const artistOk = !normArtist || itemArtist.includes(normArtist) || normArtist.includes(itemArtist);
+                            return titleOk && artistOk;
+                        }) || itunesData.results[0];
+
+                        if (bestMatch && bestMatch.artworkUrl100) {
+                            return bestMatch.artworkUrl100.replace('100x100bb', '400x400bb');
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            const dzCover = await searchDeezerCoverJsonp(searchQuery);
+            if (dzCover) return dzCover;
+
+            if (cleanArtist) {
+                return await searchDeezerCoverJsonp(cleanTitle);
+            }
+            return '';
+        }
 
         // DOM Referansları
         const audio = document.getElementById('radio-audio');
@@ -1180,38 +1237,14 @@
                     }
                 }
 
-                // Albüm kapağı ara (kapak yoksa iTunes + Deezer'dan ara)
-                if (trackTitle && !coverUrl) {
+                // Albüm kapağı ara (kapak yoksa veya nu.html kapağı bozuksa iTunes + Deezer'dan yedek kapak bul)
+                currentFallbackCover = '';
+                if (trackTitle) {
                     const isGenericArtist = !trackArtist || trackArtist === station.slogan || trackArtist === station.name;
-                    const searchQuery = isGenericArtist ? trackTitle : `${trackArtist} - ${trackTitle}`;
-                    let foundAlbumArt = '';
-                    try {
-                        const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=5`);
-                        if (itunesRes.ok) {
-                            const itunesData = await itunesRes.json();
-                            if (itunesData.results && itunesData.results.length > 0) {
-                                const normTitle = trackTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
-                                const normArtist = isGenericArtist ? '' : trackArtist.toLowerCase().replace(/[^a-z0-9]/g, '');
-                                const bestMatch = itunesData.results.find(item => {
-                                    const itemTrack = (item.trackName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                                    const itemArtist = (item.artistName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                                    const titleOk = itemTrack.includes(normTitle) || normTitle.includes(itemTrack);
-                                    const artistOk = !normArtist || itemArtist.includes(normArtist) || normArtist.includes(itemArtist);
-                                    return titleOk && artistOk;
-                                }) || itunesData.results[0];
-
-                                if (bestMatch && bestMatch.artworkUrl100) {
-                                    foundAlbumArt = bestMatch.artworkUrl100.replace('100x100bb', '400x400bb');
-                                }
-                            }
-                        }
-                    } catch (_) {}
-
-                    if (!foundAlbumArt) {
-                        foundAlbumArt = await searchDeezerCoverJsonp(searchQuery);
-                    }
-                    if (foundAlbumArt) {
-                        coverUrl = foundAlbumArt;
+                    if (!coverUrl) {
+                        coverUrl = await findBestAlbumCover(trackTitle, trackArtist, isGenericArtist);
+                    } else {
+                        currentFallbackCover = await findBestAlbumCover(trackTitle, trackArtist, isGenericArtist);
                     }
                 }
 
