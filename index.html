@@ -40,6 +40,7 @@
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -106,10 +107,10 @@
         .playing .eq-bar:nth-child(5) { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-slate-950 via-[#0f172a] to-slate-950">
+<body class="min-h-screen flex flex-col items-center justify-center p-3.5 sm:p-6 bg-gradient-to-b from-slate-950 via-[#0f172a] to-slate-950">
 
     <!-- Ana Uygulama Konteyneri -->
-    <main class="w-full max-w-md mx-auto flex flex-col gap-4">
+    <main class="w-full max-w-md mx-auto flex flex-col gap-3.5">
 
         <!-- Üst Başlık & Canlı Durum Rozeti -->
         <header class="flex items-center justify-between px-1">
@@ -121,7 +122,7 @@
                 </div>
                 <div>
                     <h1 class="text-base font-bold tracking-tight text-white leading-tight">Tolga Radio</h1>
-                    <p class="text-xs text-slate-400">Bremen • Klassik • Nova</p>
+                    <p class="text-[11px] text-slate-400">Bremen Eins • Klassik • Nova • Eksen</p>
                 </div>
             </div>
 
@@ -131,36 +132,36 @@
             </div>
         </header>
 
-        <!-- Kanal Seçim Kartları (3 İstasyon) -->
-        <section class="grid grid-cols-3 gap-2.5" aria-label="Radyo Kanalları">
+        <!-- Kanal Seçim Kartları (Mobilde ve Masaüstünde 4 Kanal Yan Yana) -->
+        <section class="grid grid-cols-4 gap-1.5 sm:gap-2" aria-label="Radyo Kanalları">
             <!-- Bremen Eins Kartı -->
             <button id="card-bremen" type="button" onclick="selectStation('bremen', true)"
-                class="group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
-                <div class="w-full flex items-center justify-between mb-2.5">
-                    <div class="w-12 h-12 rounded-xl bg-[#9ec925] flex items-center justify-center shadow-md overflow-hidden shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-10 h-10" aria-hidden="true">
+                class="group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0">
+                <div class="w-full flex items-center justify-between mb-1.5 sm:mb-2">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#9ec925] flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
                             <circle cx="50" cy="34" r="14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
                             <line x1="50" y1="20" x2="50" y2="34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
                             <text x="50" y="65" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="11" font-weight="700">bremen</text>
                             <text x="50" y="84" text-anchor="middle" fill="#111827" font-family="Inter, sans-serif" font-size="22" font-weight="800">eins</text>
                         </svg>
                     </div>
-                    <span id="badge-bremen" class="text-[#a3cf28] transition-opacity duration-200">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <span id="badge-bremen" class="text-[#a3cf28] transition-opacity duration-200 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
                         </svg>
                     </span>
                 </div>
-                <span class="text-xs font-bold text-white leading-tight line-clamp-1">Bremen Eins</span>
-                <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">Der Sound meines...</span>
+                <span class="w-full text-[11px] sm:text-xs font-bold text-white leading-tight truncate">Bremen</span>
+                <span class="w-full text-[9px] sm:text-[10px] text-slate-400 truncate mt-0.5">Eins 93.8</span>
             </button>
 
             <!-- Klassik Radio Kartı -->
             <button id="card-klassik" type="button" onclick="selectStation('klassik', true)"
-                class="group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
-                <div class="w-full flex items-center justify-between mb-2.5">
-                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-md overflow-hidden shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-10 h-10" aria-hidden="true">
+                class="group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0">
+                <div class="w-full flex items-center justify-between mb-1.5 sm:mb-2">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
                             <rect x="26" y="18" width="9" height="32" fill="#0f172a"/>
                             <path d="M46 18 C36 24, 36 44, 46 50 L46 18 Z" fill="#0f172a"/>
                             <text x="50" y="67" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="800">klassik</text>
@@ -168,33 +169,65 @@
                             <path d="M68 74 v10 M63 79 h10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <span id="badge-klassik" class="text-white opacity-0 transition-opacity duration-200">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <span id="badge-klassik" class="text-white opacity-0 transition-opacity duration-200 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
                         </svg>
                     </span>
                 </div>
-                <span class="text-xs font-bold text-white leading-tight line-clamp-1">Klassik Radio</span>
-                <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">zum Entspannen &amp;...</span>
+                <span class="w-full text-[11px] sm:text-xs font-bold text-white leading-tight truncate">Klassik</span>
+                <span class="w-full text-[9px] sm:text-[10px] text-slate-400 truncate mt-0.5">Entspannen</span>
             </button>
 
             <!-- Nova Classic Rock Kartı -->
             <button id="card-nova" type="button" onclick="selectStation('nova', true)"
-                class="group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg">
-                <div class="w-full flex items-center justify-between mb-2.5">
-                    <div class="w-12 h-12 rounded-xl bg-[#0b0f19] border border-orange-500/30 flex items-center justify-center shadow-md overflow-hidden shrink-0 p-1">
+                class="group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0">
+                <div class="w-full flex items-center justify-between mb-1.5 sm:mb-2">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#0b0f19] border border-orange-500/30 flex items-center justify-center shadow-md overflow-hidden shrink-0 p-1">
                         <img id="nova-card-logo" src="https://www.novaclassicrock.nl/images/banner.png" alt="Nova Classic Rock"
                              class="w-full h-full object-contain"
-                             onerror="this.onerror=null; this.src='https://www.novaclassicrock.nl/samHTMweb/cp985.png';">
+                             onerror="this.style.display='none'; document.getElementById('nova-card-svg').classList.remove('hidden');">
+                        <svg id="nova-card-svg" viewBox="0 0 120 72" class="hidden w-full h-full" aria-hidden="true">
+                            <rect x="6" y="10" width="108" height="28" rx="3" fill="#f97316"/>
+                            <text x="60" y="31" text-anchor="middle" fill="#0b0f19" font-family="Inter, sans-serif" font-size="22" font-weight="900" letter-spacing="2">NOVA</text>
+                            <text x="60" y="55" text-anchor="middle" fill="#f97316" font-family="Inter, sans-serif" font-size="14" font-weight="800">classic rock</text>
+                        </svg>
                     </div>
-                    <span id="badge-nova" class="text-[#f97316] opacity-0 transition-opacity duration-200">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <span id="badge-nova" class="text-[#f97316] opacity-0 transition-opacity duration-200 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
                         </svg>
                     </span>
                 </div>
-                <span class="text-xs font-bold text-white leading-tight line-clamp-1">Nova Classic Rock</span>
-                <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">Soft Classic Rock</span>
+                <span class="w-full text-[11px] sm:text-xs font-bold text-white leading-tight truncate">Nova</span>
+                <span class="w-full text-[9px] sm:text-[10px] text-slate-400 truncate mt-0.5">Classic Rock</span>
+            </button>
+
+            <!-- Radyo Eksen Kartı -->
+            <button id="card-eksen" type="button" onclick="selectStation('eksen', true)"
+                class="group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0">
+                <div class="w-full flex items-center justify-between mb-1.5 sm:mb-2">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f5df18] flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="eksenYellowSmall" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fced21"/>
+                                    <stop offset="100%" stop-color="#e3ca08"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="100" height="100" fill="url(#eksenYellowSmall)"/>
+                            <path d="M 79.4 42.1 A 30.5 30.5 0 1 1 71.6 28.4" fill="none" stroke="#000000" stroke-width="10.5" stroke-linecap="butt"/>
+                            <line x1="14" y1="86" x2="86" y2="14" stroke="#000000" stroke-width="10.5" stroke-linecap="butt"/>
+                        </svg>
+                    </div>
+                    <span id="badge-eksen" class="text-[#facc15] opacity-0 transition-opacity duration-200 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="w-full text-[11px] sm:text-xs font-bold text-white leading-tight truncate">Eksen</span>
+                <span class="w-full text-[9px] sm:text-[10px] text-slate-400 truncate mt-0.5">96.2 Rock</span>
             </button>
         </section>
 
@@ -240,7 +273,7 @@
                         </div>
 
                         <p id="np-program" class="text-[11px] font-semibold text-[#b5dc4a] truncate">Der Nachmittag</p>
-                        <p id="np-track" class="text-sm font-bold text-white truncate mt-0.5">Yayın bilgisi yükleniyor...</p>
+                        <p id="np-track" class="text-sm font-bold text-white truncate mt-0.5">Yayın bilgisi alınıyor...</p>
                         <p id="np-artist" class="text-xs text-slate-400 truncate mt-0.5">Der Sound meines Lebens</p>
                     </div>
                 </div>
@@ -326,7 +359,7 @@
                 Developed by <span class="text-slate-400 font-semibold">Tolga Balkan</span>
             </p>
             <p class="text-[9.5px] leading-relaxed text-slate-600 px-2">
-                All station logos, names, and audio streams belong to their respective owners (Radio Bremen, Klassik Radio AG &amp; Nova Classic Rock). For personal, non-commercial use only.
+                All station logos, names, and audio streams belong to their respective owners (Radio Bremen, Klassik Radio AG, Nova Classic Rock &amp; Radyo Eksen). For personal, non-commercial use only.
             </p>
         </footer>
 
@@ -336,8 +369,8 @@
     <audio id="radio-audio" preload="none"></audio>
 
     <script>
-        const STATION_ORDER = ['bremen', 'klassik', 'nova'];
-        let novaOriginalLogoUrl = 'https://www.novaclassicrock.nl/images/banner.png';
+        const STATION_ORDER = ['bremen', 'klassik', 'nova', 'eksen'];
+        const NOVA_BANNER_URL = 'https://www.novaclassicrock.nl/images/banner.png';
 
         const STATIONS = {
             bremen: {
@@ -394,15 +427,46 @@
                 logoBg: '#0b0f19',
                 streams: [
                     'https://mediaserv68.live-streams.nl:8070/stream',
-                    'https://server-51.stream-server.nl:18427/stream',
                     'https://mediaserv68.live-streams.nl:8070/;',
-                    'https://server-51.stream-server.nl:18427/;',
-                    'http://93.190.137.196:8427/;'
+                    'https://mediaserv68.live-streams.nl:8014/stream',
+                    'https://server-51.stream-server.nl:18427/stream',
+                    'https://server-51.stream-server.nl:18427/;'
                 ],
                 getHeroHtml: () => `
-                    <img src="${novaOriginalLogoUrl}" alt="Nova Classic Rock"
+                    <img src="${NOVA_BANNER_URL}" alt="Nova Classic Rock"
                          class="w-full h-full object-contain p-2"
-                         onerror="this.onerror=null; this.src='https://www.novaclassicrock.nl/samHTMweb/cp985.png';">
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <svg viewBox="0 0 120 72" class="hidden w-20 h-14" aria-hidden="true">
+                        <rect x="6" y="10" width="108" height="28" rx="3" fill="#f97316"/>
+                        <text x="60" y="31" text-anchor="middle" fill="#0b0f19" font-family="Inter, sans-serif" font-size="22" font-weight="900" letter-spacing="2">NOVA</text>
+                        <text x="60" y="55" text-anchor="middle" fill="#f97316" font-family="Inter, sans-serif" font-size="14" font-weight="800">classic rock</text>
+                    </svg>
+                `
+            },
+            eksen: {
+                key: 'eksen',
+                name: 'Radyo Eksen',
+                badgeName: 'RADYO EKSEN • LIVE',
+                slogan: 'Az konuşma, çok müzik',
+                tag: 'İstanbul • 96.2 FM',
+                accentHex: '#facc15',
+                logoBg: '#f5df18',
+                streams: [
+                    'https://dygedge.radyotvonline.net/radyoeksen/playlist.m3u8',
+                    'https://ssldyg.radyotvonline.com/pozitif/smil:eksen.smil/playlist.m3u8'
+                ],
+                getHeroHtml: () => `
+                    <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="eksenYellowHero" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fced21"/>
+                                <stop offset="100%" stop-color="#e3ca08"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" fill="url(#eksenYellowHero)"/>
+                        <path d="M 79.4 42.1 A 30.5 30.5 0 1 1 71.6 28.4" fill="none" stroke="#000000" stroke-width="10.5" stroke-linecap="butt"/>
+                        <line x1="14" y1="86" x2="86" y2="14" stroke="#000000" stroke-width="10.5" stroke-linecap="butt"/>
+                    </svg>
                 `
             }
         };
@@ -413,67 +477,11 @@
         let isMuted = false;
         let lastVolume = 0.85;
         let fetchRequestId = 0;
-        let currentFallbackCover = '';
-        const lastKnownTracks = {};
         let nowPlayingInterval = null;
         let sleepInterval = null;
         let sleepRemainingSeconds = 0;
-
-        function handleCoverImgError() {
-            if (currentFallbackCover && npCoverImg.src !== currentFallbackCover) {
-                const nextUrl = currentFallbackCover;
-                currentFallbackCover = '';
-                npCoverImg.src = nextUrl;
-            } else {
-                npCoverImg.classList.add('hidden');
-                npFallbackVisual.classList.remove('hidden');
-            }
-        }
-
-        function cleanTrackQueryPart(str) {
-            return (str || '')
-                .replace(/\s*\([^)]*\)/g, '')
-                .replace(/\s*\[[^\]]*\]/g, '')
-                .replace(/\s+from the\s+\d{4}\s+album.*$/i, '')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
-
-        async function findBestAlbumCover(trackTitle, trackArtist, isGenericArtist) {
-            const cleanTitle = cleanTrackQueryPart(trackTitle) || trackTitle;
-            const cleanArtist = isGenericArtist ? '' : (cleanTrackQueryPart(trackArtist) || trackArtist);
-            const searchQuery = cleanArtist ? `${cleanArtist} ${cleanTitle}` : cleanTitle;
-
-            try {
-                const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=5`);
-                if (itunesRes.ok) {
-                    const itunesData = await itunesRes.json();
-                    if (itunesData.results && itunesData.results.length > 0) {
-                        const normTitle = cleanTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
-                        const normArtist = cleanArtist.toLowerCase().replace(/[^a-z0-9]/g, '');
-                        const bestMatch = itunesData.results.find(item => {
-                            const itemTrack = cleanTrackQueryPart(item.trackName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                            const itemArtist = cleanTrackQueryPart(item.artistName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                            const titleOk = itemTrack.includes(normTitle) || normTitle.includes(itemTrack);
-                            const artistOk = !normArtist || itemArtist.includes(normArtist) || normArtist.includes(itemArtist);
-                            return titleOk && artistOk;
-                        }) || itunesData.results[0];
-
-                        if (bestMatch && bestMatch.artworkUrl100) {
-                            return bestMatch.artworkUrl100.replace('100x100bb', '400x400bb');
-                        }
-                    }
-                }
-            } catch (_) {}
-
-            const dzCover = await searchDeezerCoverJsonp(searchQuery);
-            if (dzCover) return dzCover;
-
-            if (cleanArtist) {
-                return await searchDeezerCoverJsonp(cleanTitle);
-            }
-            return '';
-        }
+        let hlsInstance = null;
+        const lastKnownTracks = {};
 
         const audio = document.getElementById('radio-audio');
         const statusDot = document.getElementById('status-dot');
@@ -481,9 +489,11 @@
         const cardBremen = document.getElementById('card-bremen');
         const cardKlassik = document.getElementById('card-klassik');
         const cardNova = document.getElementById('card-nova');
+        const cardEksen = document.getElementById('card-eksen');
         const badgeBremen = document.getElementById('badge-bremen');
         const badgeKlassik = document.getElementById('badge-klassik');
         const badgeNova = document.getElementById('badge-nova');
+        const badgeEksen = document.getElementById('badge-eksen');
         const heroLogoBox = document.getElementById('hero-logo-box');
         const ambientGlow = document.getElementById('ambient-glow');
         const stationTag = document.getElementById('station-tag');
@@ -511,6 +521,16 @@
 
         audio.volume = lastVolume;
 
+        function destroyHlsInstance() {
+            if (hlsInstance) {
+                try {
+                    hlsInstance.detachMedia();
+                    hlsInstance.destroy();
+                } catch (_) {}
+                hlsInstance = null;
+            }
+        }
+
         function getCurrentProgramName(stationKey) {
             const hour = new Date().getHours();
             if (stationKey === 'bremen') {
@@ -527,35 +547,42 @@
                 if (hour < 18) return 'Schöne Musik am Nachmittag';
                 if (hour < 22) return 'Klassik Lounge & Filmmusik';
                 return 'Klassik zur Nacht';
-            } else {
-                return 'Soft Classic Rock • 60s, 70s & 80s';
+            } else if (stationKey === 'eksen') {
+                return 'Radyo Eksen Canlı Yayın';
             }
+            return 'Soft Classic Rock • 60s, 70s & 80s';
         }
 
-        // Doğrudan ve Proxy destekli güvenilir metin/JSON çekici
         async function fetchWithCorsFallback(targetUrl) {
             const candidates = [
-                { url: targetUrl, type: 'text' },
+                { url: targetUrl, type: 'raw' },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, type: 'allorigins' },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, type: 'text' },
-                { url: `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, type: 'text' }
+                { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, type: 'raw' },
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, type: 'raw' }
             ];
 
-            for (const c of candidates) {
+            for (const item of candidates) {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3500);
+                const timer = setTimeout(() => controller.abort(), 5500);
                 try {
-                    const res = await fetch(c.url, { signal: controller.signal, cache: 'no-store' });
+                    const res = await fetch(item.url, { signal: controller.signal, cache: 'no-store' });
                     clearTimeout(timer);
                     if (!res.ok) continue;
-                    let text = await res.text();
-                    if (c.type === 'allorigins') {
-                        const parsed = JSON.parse(text);
-                        text = parsed && parsed.contents ? parsed.contents : '';
+
+                    let text = '';
+                    if (item.type === 'allorigins') {
+                        const wrapped = await res.json();
+                        text = wrapped && wrapped.contents ? wrapped.contents : '';
+                    } else {
+                        text = await res.text();
                     }
-                    if (text && text.trim().length > 20 && !/<title>Just a moment/i.test(text)) {
-                        return text;
+
+                    if (!text || text.trim().length < 25) continue;
+                    const lower = text.toLowerCase();
+                    if (lower.includes('error 1016') || lower.includes('access denied') || lower.includes('just a moment...')) {
+                        continue;
                     }
+                    return text;
                 } catch (_) {
                     clearTimeout(timer);
                 }
@@ -563,29 +590,30 @@
             return null;
         }
 
-        // r.jina.ai üzerinden temiz metin çekici
-        async function fetchJinaFresh(targetUrl) {
+        async function fetchJinaFresh(cleanTargetUrl) {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 5000);
+            const timer = setTimeout(() => controller.abort(), 6500);
             try {
-                const res = await fetch(`https://r.jina.ai/${targetUrl}`, {
+                const stripped = cleanTargetUrl.replace(/^https?:\/\//i, '');
+                const res = await fetch(`https://r.jina.ai/http://${stripped}`, {
                     signal: controller.signal,
-                    cache: 'no-store'
+                    cache: 'no-store',
+                    headers: { 'X-No-Cache': 'true' }
                 });
                 clearTimeout(timer);
                 if (!res.ok) return null;
                 const text = await res.text();
-                return text && text.trim().length > 30 ? text : null;
+                if (!text || text.length < 30 || text.toLowerCase().includes('target url returned error')) return null;
+                return text;
             } catch (_) {
                 clearTimeout(timer);
                 return null;
             }
         }
 
-        // ICY StreamTitle Canlı Metadata Okuyucu
         async function fetchIcyMetadata(streamUrl) {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 3500);
+            const timer = setTimeout(() => controller.abort(), 4500);
             try {
                 const res = await fetch(streamUrl, {
                     headers: { 'Icy-MetaData': '1' },
@@ -627,12 +655,38 @@
             return '';
         }
 
-        // TuneIn JSONP
+        function fetchShoutcastJsonp(baseUrl) {
+            return new Promise((resolve) => {
+                const cbName = 'scCb_' + Math.floor(Math.random() * 1000000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => { cleanup(); resolve(''); }, 4500);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    if (data && data.songtitle) {
+                        resolve(String(data.songtitle).trim());
+                    } else {
+                        resolve('');
+                    }
+                };
+
+                script.onerror = () => { cleanup(); resolve(''); };
+                script.src = `${baseUrl}/stats?sid=1&json=1&callback=${cbName}&_=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
         function fetchTuneInJsonp(stationId) {
             return new Promise((resolve) => {
                 const cbName = 'tiCb_' + stationId + '_' + Math.floor(Math.random() * 1000000);
                 const script = document.createElement('script');
-                const timer = setTimeout(() => { cleanup(); resolve(null); }, 4000);
+                const timer = setTimeout(() => { cleanup(); resolve(null); }, 5000);
 
                 function cleanup() {
                     clearTimeout(timer);
@@ -647,40 +701,12 @@
             });
         }
 
-        // Shoutcast JSONP Stats Sorgusu
-        function fetchShoutcastJsonp(baseUrl) {
-            return new Promise((resolve) => {
-                const cbName = 'scCb_' + Math.floor(Math.random() * 1000000);
-                const script = document.createElement('script');
-                const timer = setTimeout(() => { cleanup(); resolve(''); }, 4000);
-
-                function cleanup() {
-                    clearTimeout(timer);
-                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
-                    if (script.parentNode) script.parentNode.removeChild(script);
-                }
-
-                window[cbName] = (data) => {
-                    cleanup();
-                    if (data && typeof data.songtitle === 'string' && data.songtitle.trim()) {
-                        resolve(data.songtitle.trim());
-                    } else {
-                        resolve('');
-                    }
-                };
-                script.onerror = () => { cleanup(); resolve(''); };
-                script.src = `${baseUrl}/stats?sid=1&json=1&callback=${cbName}&_=${Date.now()}`;
-                document.head.appendChild(script);
-            });
-        }
-
-        // Deezer JSONP Albüm Kapağı Arama
         function searchDeezerCoverJsonp(query) {
             return new Promise((resolve) => {
                 if (!query) return resolve('');
                 const cbName = 'dzCb_' + Math.floor(Math.random() * 1000000);
                 const script = document.createElement('script');
-                const timer = setTimeout(() => { cleanup(); resolve(''); }, 3500);
+                const timer = setTimeout(() => { cleanup(); resolve(''); }, 4000);
 
                 function cleanup() {
                     clearTimeout(timer);
@@ -699,142 +725,11 @@
                         resolve('');
                     }
                 };
+
                 script.onerror = () => { cleanup(); resolve(''); };
                 script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&output=jsonp&callback=${cbName}`;
                 document.head.appendChild(script);
             });
-        }
-
-        // Nova Classic Rock SAM Broadcaster (nu.html) Ayrıştırıcısı
-        function parseNovaNuHtml(raw) {
-            const result = { artist: '', title: '', album: '', year: '', cover: '' };
-            if (!raw) return result;
-
-            try {
-                const doc = new DOMParser().parseFromString(raw, 'text/html');
-                const clean = value => (value || '')
-                    .replace(/&nbsp;|&#160;/gi, ' ')
-                    .replace(/&amp;/gi, '&')
-                    .replace(/&quot;/gi, '"')
-                    .replace(/&#039;|&#39;/gi, "'")
-                    .replace(/\s+/g, ' ')
-                    .trim();
-
-                const fields = ['artist', 'title', 'album', 'year'];
-
-                doc.querySelectorAll('tr').forEach(row => {
-                    const cells = [...row.querySelectorAll('td, th')]
-                        .map(cell => clean(cell.textContent))
-                        .filter(Boolean);
-                    if (cells.length < 2) return;
-                    const key = cells[0].replace(/:$/, '').toLowerCase();
-                    if (fields.includes(key) && !result[key]) {
-                        result[key] = clean(cells.slice(1).join(' '));
-                    }
-                });
-
-                const plain = raw
-                    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-                    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-                    .replace(/<br\s*\/?>/gi, '\n')
-                    .replace(/<\/(?:tr|p|div|li|h[1-6])\s*>/gi, '\n')
-                    .replace(/<\/(?:td|th)\s*>/gi, ' | ')
-                    .replace(/<[^>]*>/g, ' ')
-                    .replace(/&nbsp;|&#160;/gi, ' ')
-                    .replace(/&amp;/gi, '&')
-                    .replace(/&quot;/gi, '"')
-                    .replace(/&#039;|&#39;/gi, "'")
-                    .replace(/[ \t]+/g, ' ')
-                    .trim();
-
-                const labelRegex = /\b(Artist|Title|Time|Lyrics|Album|Year)\s*:\s*/gi;
-                const matches = [...plain.matchAll(labelRegex)];
-                matches.forEach((match, index) => {
-                    const key = match[1].toLowerCase();
-                    if (!fields.includes(key) || result[key]) return;
-                    const start = match.index + match[0].length;
-                    const next = matches[index + 1];
-                    const end = next ? next.index : plain.length;
-                    const value = clean(plain.slice(start, end).replace(/\|/g, ' '));
-                    if (value) result[key] = value;
-                });
-
-                const cover = doc.querySelector('#cpPictureMainSong, img[src*="pictures/"]');
-                if (cover && cover.getAttribute('src')) {
-                    const src = cover.getAttribute('src').trim();
-                    if (!/nocover|default/i.test(src)) {
-                        result.cover = new URL(src, 'https://www.novaclassicrock.nl/samHTMweb/nu.html').href;
-                    }
-                }
-            } catch (_) {}
-
-            return result;
-        }
-
-        async function fetchNovaNuData() {
-            const page = 'https://www.novaclassicrock.nl/samHTMweb/nu.html';
-            const sources = [
-                { url: `https://r.jina.ai/http://www.novaclassicrock.nl/samHTMweb/nu.html`, type: 'text' },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(page)}`, type: 'allorigins' },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(page)}`, type: 'text' },
-                { url: `https://corsproxy.io/?url=${encodeURIComponent(page)}`, type: 'text' }
-            ];
-
-            const attempts = sources.map(async (src) => {
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 4500);
-                try {
-                    const response = await fetch(src.url, { signal: controller.signal, cache: 'no-store' });
-                    clearTimeout(timeout);
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    let raw = await response.text();
-                    if (src.type === 'allorigins') {
-                        const wrapped = JSON.parse(raw);
-                        raw = wrapped && wrapped.contents ? wrapped.contents : '';
-                    }
-                    const parsed = parseNovaNuHtml(raw);
-                    if (
-                        parsed.artist &&
-                        parsed.title &&
-                        !/^live$/i.test(parsed.title) &&
-                        !/^nova$/i.test(parsed.title) &&
-                        !/novaclassicrock/i.test(parsed.title)
-                    ) {
-                        return parsed;
-                    }
-                    throw new Error('No track');
-                } catch (err) {
-                    clearTimeout(timeout);
-                    throw err;
-                }
-            });
-
-            try {
-                return await Promise.any(attempts);
-            } catch (_) {
-                return null;
-            }
-        }
-
-        function isUiNoiseLine(line) {
-            if (!line) return true;
-            const lower = line.toLowerCase();
-            return (
-                lower === 'jetzt läuft:' ||
-                lower === 'jetzt läuft' ||
-                lower === 'live' ||
-                lower.startsWith('audio ') ||
-                lower.includes('livestream') ||
-                lower.includes('ton ein-/ausschalten') ||
-                lower.includes('lautstärkeregler') ||
-                lower.includes('sendungsinforma') ||
-                lower.includes('titelsuche') ||
-                lower.includes('podcasts') ||
-                lower.includes('nachricht ins studio') ||
-                lower.includes('davor lief') ||
-                lower.includes('als nächstes läuft') ||
-                /^um\s+\d{1,2}:\d{2}\s+uhr/i.test(line)
-            );
         }
 
         function extractKlassikTrack(obj, depth = 0) {
@@ -859,6 +754,121 @@
             return null;
         }
 
+        function isUiNoiseLine(line) {
+            if (!line) return true;
+            const lower = line.toLowerCase();
+            return (
+                lower === 'jetzt läuft:' ||
+                lower === 'jetzt läuft' ||
+                lower === 'live' ||
+                lower.startsWith('audio ') ||
+                lower.includes('livestream') ||
+                lower.includes('ton ein-/ausschalten') ||
+                lower.includes('lautstärkeregler') ||
+                lower.includes('sendungsinforma') ||
+                lower.includes('titelsuche') ||
+                lower.includes('podcasts') ||
+                lower.includes('nachricht ins studio') ||
+                lower.includes('davor lief') ||
+                lower.includes('als nächstes läuft') ||
+                /^um\s+\d{1,2}:\d{2}\s+uhr/i.test(line)
+            );
+        }
+
+        function decodeHtmlEntities(str) {
+            if (!str) return '';
+            const txt = document.createElement('textarea');
+            txt.innerHTML = str;
+            return txt.value;
+        }
+
+        function isNovaStationIdText(str) {
+            if (!str) return true;
+            return /^nova(\s+classic\s+rock)?(\s+98\.5(\s+fm)?)?$/i.test(str.trim());
+        }
+
+        function parseNovaNuHtml(rawText) {
+            const result = { artist: '', title: '', album: '', year: '', cover: '' };
+            if (!rawText) return result;
+
+            try {
+                const doc = new DOMParser().parseFromString(rawText, 'text/html');
+                const coverImg = doc.querySelector('#cpPictureMainSong, img[src*="pictures/"]');
+                if (coverImg && coverImg.getAttribute('src')) {
+                    const src = coverImg.getAttribute('src').trim();
+                    if (src && !src.toLowerCase().includes('nocover') && !src.toLowerCase().includes('default')) {
+                        result.cover = src.startsWith('http') ? src : `https://www.novaclassicrock.nl/samHTMweb/${src.replace(/^\.?\//, '')}`;
+                    }
+                }
+            } catch (_) {}
+
+            const cleanText = decodeHtmlEntities(
+                rawText
+                    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+                    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+                    .replace(/<br\s*\/?>/gi, '\n')
+                    .replace(/<\/(td|th|tr|p|div|li|h[1-6])>/gi, '\n')
+                    .replace(/<[^>]+>/g, ' ')
+                    .replace(/\*\*/g, '')
+            );
+
+            const lines = cleanText
+                .split('\n')
+                .map(l => l.replace(/\s+/g, ' ').trim())
+                .filter(Boolean);
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const match = line.match(/^(Artist|Title|Album|Year)\s*:?\s*(.*)$/i);
+                if (match) {
+                    const field = match[1].toLowerCase();
+                    let val = (match[2] || '').trim();
+                    if (!val && i + 1 < lines.length) {
+                        const nextLine = lines[i + 1];
+                        if (!/^(Artist|Title|Time|Lyrics|Album|Year)\s*:?$/i.test(nextLine)) {
+                            val = nextLine.trim();
+                            i++;
+                        }
+                    }
+                    if (val && !result[field]) {
+                        result[field] = val;
+                    }
+                }
+            }
+
+            if (!result.artist) {
+                const mArtist = cleanText.match(/Artist\s*:\s*([^\n\r|]+?)(?=\s*(?:Title|Time|Lyrics|Album|Year)\s*:|\n|$)/i);
+                if (mArtist) result.artist = mArtist[1].trim();
+            }
+            if (!result.title) {
+                const mTitle = cleanText.match(/Title\s*:\s*([^\n\r|]+?)(?=\s*(?:Artist|Time|Lyrics|Album|Year)\s*:|\n|$)/i);
+                if (mTitle) result.title = mTitle[1].trim();
+            }
+            if (!result.album) {
+                const mAlbum = cleanText.match(/Album\s*:\s*([^\n\r|]+?)(?=\s*(?:Artist|Title|Time|Lyrics|Album|Year)\s*:|\n|$)/i);
+                if (mAlbum) result.album = mAlbum[1].trim();
+            }
+            if (!result.year) {
+                const mYear = cleanText.match(/Year\s*:\s*(\d{4})/i);
+                if (mYear) result.year = mYear[1].trim();
+            }
+
+            return result;
+        }
+
+        function splitArtistTrack(rawStr) {
+            const clean = (rawStr || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return { artist: '', title: '' };
+            const parts = clean.split(/\s+-\s+/);
+            if (parts.length >= 2) {
+                return {
+                    artist: parts[0].trim(),
+                    title: parts.slice(1).join(' - ').trim()
+                };
+            }
+            return { artist: '', title: clean };
+        }
+
         async function fetchNowPlaying(isManual = false) {
             const reqId = ++fetchRequestId;
             const requestedStationKey = currentStationKey;
@@ -875,25 +885,16 @@
 
             try {
                 if (requestedStationKey === 'bremen') {
-                    // Eski çalışan koddaki Bremen Eins kaynakları + titelsuche-112 yedeği
-                    const [playlistRaw, pageRaw, jinaRaw, titelJinaRaw, icyTitle] = await Promise.all([
+                    const [playlistRaw, pageRaw, jinaRaw, icyTitle] = await Promise.all([
                         fetchWithCorsFallback('https://www.bremeneins.de/playlist-102~_format-json.json'),
                         fetchWithCorsFallback('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
-                        (async () => {
-                            try {
-                                const res = await fetch(`https://r.jina.ai/http://www.bremeneins.de/livestream/livestream-bremeneins-102.html?_t=${Date.now()}`, { cache: 'no-store' });
-                                return res.ok ? await res.text() : null;
-                            } catch (_) { return null; }
-                        })(),
-                        fetchJinaFresh('https://www.bremeneins.de/suche/titelsuche-112.html'),
+                        fetchJinaFresh('https://www.bremeneins.de/livestream/livestream-bremeneins-102.html'),
                         fetchIcyMetadata(station.streams[0])
                     ]);
 
                     if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
                     let hostImageUrl = '';
-
-                    // 1. Eski koddaki HTML DOM ayrıştırma (#audiolivestreamplayer)
                     if (pageRaw) {
                         try {
                             const doc = new DOMParser().parseFromString(pageRaw, 'text/html');
@@ -923,7 +924,6 @@
                         } catch (_) {}
                     }
 
-                    // 2. Eski koddaki Bremen Eins JSON Playlist
                     if (!trackTitle && playlistRaw) {
                         try {
                             const data = JSON.parse(playlistRaw);
@@ -937,7 +937,6 @@
                         } catch (_) {}
                     }
 
-                    // 3. Eski koddaki r.jina.ai Markdown ayrıştırma (Jetzt läuft: bloğu)
                     if ((!trackTitle || programTitle === getCurrentProgramName('bremen')) && jinaRaw) {
                         const progMatch = jinaRaw.match(/###\s+([^\n]+?)\s+mit\s+\[([^\]]+)\]/i);
                         if (progMatch) {
@@ -963,24 +962,6 @@
                         }
                     }
 
-                    // 4. Titelsuche-112 yedeği (sadece üstteki kaynaklar boşsa)
-                    if (!trackTitle && titelJinaRaw) {
-                        const lines = titelJinaRaw
-                            .split('\n')
-                            .map(l => l.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim())
-                            .filter(l => l.length > 2 && !isUiNoiseLine(l));
-                        for (const line of lines) {
-                            if (/bremen eins|titelsuche|suche|impressum|datenschutz/i.test(line)) continue;
-                            const dashIdx = line.indexOf(' - ');
-                            if (dashIdx > 1 && dashIdx < 70 && line.length < 150) {
-                                trackArtist = line.slice(0, dashIdx).trim();
-                                trackTitle = line.slice(dashIdx + 3).trim();
-                                break;
-                            }
-                        }
-                    }
-
-                    // 5. Eski koddaki ICY StreamTitle yedeği
                     if (!trackTitle && icyTitle && !icyTitle.toLowerCase().includes('bremen eins')) {
                         const parts = icyTitle.split(' - ');
                         if (parts.length > 1) {
@@ -991,7 +972,6 @@
                         }
                     }
 
-                    // Şarkı yoksa yedek olarak sunucu fotoğrafını kullan
                     if (!trackTitle && hostImageUrl) {
                         coverUrl = hostImageUrl;
                     }
@@ -999,7 +979,7 @@
                     const [tiData, streamAbcChannelRaw, krJinaRaw, icyTitle] = await Promise.all([
                         fetchTuneInJsonp('s14992'),
                         fetchWithCorsFallback('https://api.streamabc.net/metadata/channel/klassikr-live.json'),
-                        fetchJinaFresh('http://www.klassikradio.de/'),
+                        fetchJinaFresh('https://www.klassikradio.de/'),
                         fetchIcyMetadata(station.streams[1])
                     ]);
 
@@ -1065,87 +1045,179 @@
                         }
                     }
                 } else if (requestedStationKey === 'nova') {
-                    const [nuData, scJsonp1, scJsonp2, nederlandJinaRaw, orbJinaRaw, tiData] = await Promise.all([
-                        fetchNovaNuData(),
+                    const [playingDirectRaw, playingJinaRaw, nuDirectRaw, nuJinaRaw, scTitle1, scTitle2, tiData, icyTitle] = await Promise.all([
+                        fetchWithCorsFallback('https://www.novaclassicrock.nl/samHTMweb/playing.html'),
+                        fetchJinaFresh('https://www.novaclassicrock.nl/samHTMweb/playing.html'),
+                        fetchWithCorsFallback('https://www.novaclassicrock.nl/samHTMweb/nu.html'),
+                        fetchJinaFresh('https://www.novaclassicrock.nl/samHTMweb/nu.html'),
                         fetchShoutcastJsonp('https://mediaserv68.live-streams.nl:8070'),
                         fetchShoutcastJsonp('https://server-51.stream-server.nl:18427'),
-                        fetchJinaFresh('http://nederlandseradio.nl/nova-classic-rock/'),
-                        fetchJinaFresh('http://onlineradiobox.com/nl/novaclassicrock/playlist/'),
-                        fetchTuneInJsonp('s96144')
+                        fetchTuneInJsonp('s96144'),
+                        fetchIcyMetadata(station.streams[0])
                     ]);
 
                     if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
 
-                    if (nuData) {
+                    const parsedPlayingDirect = parseNovaNuHtml(playingDirectRaw);
+                    const parsedPlayingJina = parseNovaNuHtml(playingJinaRaw);
+                    const parsedDirect = parseNovaNuHtml(nuDirectRaw);
+                    const parsedJina = parseNovaNuHtml(nuJinaRaw);
+
+                    const nuData = {
+                        artist: parsedPlayingDirect.artist || parsedPlayingJina.artist || parsedDirect.artist || parsedJina.artist,
+                        title: parsedPlayingDirect.title || parsedPlayingJina.title || parsedDirect.title || parsedJina.title,
+                        album: parsedPlayingDirect.album || parsedPlayingJina.album || parsedDirect.album || parsedJina.album,
+                        year: parsedPlayingDirect.year || parsedPlayingJina.year || parsedDirect.year || parsedJina.year,
+                        cover: parsedPlayingDirect.cover || parsedPlayingJina.cover || parsedDirect.cover || parsedJina.cover
+                    };
+
+                    if (nuData.album || nuData.year) {
+                        programTitle = [nuData.album, nuData.year].filter(Boolean).join(' • ');
+                    }
+                    if (nuData.cover) {
+                        coverUrl = nuData.cover;
+                    }
+
+                    if (nuData.title && !isNovaStationIdText(nuData.title)) {
                         trackTitle = nuData.title;
-                        trackArtist = nuData.artist || '';
-                        if (nuData.cover) coverUrl = nuData.cover;
-                        if (nuData.album || nuData.year) {
-                            programTitle = [nuData.album, nuData.year].filter(Boolean).join(' • ');
-                        }
+                        trackArtist = nuData.artist;
                     }
 
-                    if (!trackTitle) {
-                        const scRaw = scJsonp1 || scJsonp2;
-                        if (scRaw && !/nova classic rock/i.test(scRaw)) {
-                            const parts = scRaw.split(/\s+[-–]\s+/);
-                            if (parts.length >= 2) {
-                                trackArtist = parts[0].trim();
-                                trackTitle = parts.slice(1).join(' - ').trim();
-                            } else {
-                                trackTitle = scRaw;
-                            }
-                        }
-                    }
-
-                    if (!trackTitle && nederlandJinaRaw) {
-                        const lines = nederlandJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
-                        const liveIdx = lines.findIndex(l => /^live$/i.test(l));
-                        if (liveIdx > 0) {
-                            for (let i = liveIdx - 1; i >= Math.max(0, liveIdx - 5); i--) {
-                                const cleaned = lines[i].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
-                                const m = cleaned.match(/^(.+?)\s+-\s+(.+?)(?:\s+from the\s+(\d{4})\s+album\s+(.+))?$/i);
-                                if (m && m[1].length < 80 && m[2].length < 100 && !/radio station|listening to|switching/i.test(cleaned)) {
-                                    trackArtist = m[1].trim();
-                                    trackTitle = m[2].trim();
-                                    if (m[4] || m[3]) {
-                                        programTitle = [m[4] && m[4].trim(), m[3] && m[3].trim()].filter(Boolean).join(' • ');
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    if (!trackTitle && orbJinaRaw) {
-                        const orbLines = orbJinaRaw.split('\n').map(l => l.trim()).filter(Boolean);
-                        const liveOrbIdx = orbLines.findIndex(l => /^live$/i.test(l));
-                        if (liveOrbIdx !== -1 && orbLines[liveOrbIdx + 1]) {
-                            const cand = orbLines[liveOrbIdx + 1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
-                            const dashIdx = cand.indexOf(' - ');
-                            if (dashIdx > 1 && dashIdx < 70 && cand.length < 140 && !/radio station|listening to|switching/i.test(cand)) {
-                                trackArtist = cand.slice(0, dashIdx).trim();
-                                trackTitle = cand.slice(dashIdx + 3).trim();
-                            }
+                    const rawStreamTrack = scTitle1 || scTitle2 || icyTitle;
+                    if (!trackTitle && rawStreamTrack && !isNovaStationIdText(rawStreamTrack) && !rawStreamTrack.toLowerCase().includes('nova classic rock')) {
+                        const parts = rawStreamTrack.split(' - ');
+                        if (parts.length > 1) {
+                            trackArtist = parts[0].trim();
+                            trackTitle = parts.slice(1).join(' - ').trim();
+                        } else {
+                            trackTitle = rawStreamTrack;
                         }
                     }
 
                     if (!trackTitle && tiData && Array.isArray(tiData.body) && tiData.body.length > 0) {
                         const item = tiData.body[0];
-                        if (item.current_song && !item.current_song.toLowerCase().includes('nova classic rock')) {
+                        if (item.current_song && !isNovaStationIdText(item.current_song) && !item.current_song.toLowerCase().includes('nova classic rock')) {
                             trackTitle = item.current_song.trim();
                             trackArtist = (item.current_artist || '').trim();
                         }
                     }
+
+                    if (trackTitle) {
+                        const fromAlbumMatch = trackTitle.match(/^(.+?)\s+from\s+the\s+(?:(\d{4})\s+)?album\s+(.+)$/i);
+                        if (fromAlbumMatch) {
+                            trackTitle = fromAlbumMatch[1].trim();
+                            if (!nuData.album && !nuData.year) {
+                                const extractedYear = (fromAlbumMatch[2] || '').trim();
+                                const extractedAlbum = (fromAlbumMatch[3] || '').trim();
+                                programTitle = [extractedAlbum, extractedYear].filter(Boolean).join(' • ');
+                            }
+                        }
+                    }
+                } else if (requestedStationKey === 'eksen') {
+                    const now = new Date();
+                    const hhmmss = String(now.getHours()).padStart(2, '0') +
+                                   String(now.getMinutes()).padStart(2, '0') +
+                                   String(now.getSeconds()).padStart(2, '0');
+                    const apiUrl = `https://radioeksen.com/umbraco/api/EksenApi/GetLast10Songs?d=${hhmmss}`;
+
+                    const [eksenApiRaw, eksenPageRaw, eksenJinaRaw] = await Promise.all([
+                        fetchWithCorsFallback(apiUrl),
+                        fetchWithCorsFallback('https://radioeksen.com/'),
+                        fetchJinaFresh('https://radioeksen.com/')
+                    ]);
+
+                    if (reqId !== fetchRequestId || requestedStationKey !== currentStationKey) return;
+
+                    let nextDj = '';
+                    if (eksenPageRaw) {
+                        try {
+                            const doc = new DOMParser().parseFromString(eksenPageRaw, 'text/html');
+                            const nowEl = doc.querySelector('#NowPlaying');
+                            const nextEl = doc.querySelector('#NextPlaying');
+                            if (nextEl && nextEl.textContent.trim()) {
+                                nextDj = nextEl.textContent.replace(/\s+/g, ' ').trim();
+                            }
+                            if (nowEl && nowEl.textContent.trim()) {
+                                const rawNow = nowEl.textContent.replace(/\s+/g, ' ').trim();
+                                if (rawNow && !/^radyo eksen$/i.test(rawNow)) {
+                                    const parsed = splitArtistTrack(rawNow);
+                                    trackArtist = parsed.artist;
+                                    trackTitle = parsed.title;
+                                }
+                            }
+                        } catch (_) {}
+                    }
+
+                    if (!trackTitle && eksenApiRaw) {
+                        try {
+                            const list = JSON.parse(eksenApiRaw);
+                            if (Array.isArray(list) && list.length > 0) {
+                                const latest = list[0];
+                                const rawSong = (latest.SongName || latest.songName || '').trim();
+                                if (rawSong && !/^radyo eksen$/i.test(rawSong)) {
+                                    const parsed = splitArtistTrack(rawSong);
+                                    trackArtist = parsed.artist;
+                                    trackTitle = parsed.title;
+                                }
+                            }
+                        } catch (_) {}
+                    }
+
+                    if (!trackTitle && eksenJinaRaw) {
+                        const nowMatch = eksenJinaRaw.match(/Şu an\s*:\s*([^\n\r]+)/i);
+                        if (nowMatch && nowMatch[1]) {
+                            const cleaned = nowMatch[1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim();
+                            if (cleaned && !/^radyo eksen$/i.test(cleaned)) {
+                                const parsed = splitArtistTrack(cleaned);
+                                trackArtist = parsed.artist;
+                                trackTitle = parsed.title;
+                            }
+                        }
+                        if (!nextDj) {
+                            const nextMatch = eksenJinaRaw.match(/Sıradaki Programcı\s*:\s*([^\n\r]+)/i);
+                            if (nextMatch && nextMatch[1]) {
+                                nextDj = nextMatch[1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#`]/g, '').trim();
+                            }
+                        }
+                    }
+
+                    if (nextDj) {
+                        programTitle = `Sıradaki: ${nextDj}`;
+                    }
                 }
 
-                currentFallbackCover = '';
-                if (trackTitle) {
+                // Albüm kapağı ara (iTunes + Deezer)
+                if (trackTitle && !coverUrl) {
                     const isGenericArtist = !trackArtist || trackArtist === station.slogan || trackArtist === station.name;
-                    if (!coverUrl) {
-                        coverUrl = await findBestAlbumCover(trackTitle, trackArtist, isGenericArtist);
-                    } else {
-                        currentFallbackCover = await findBestAlbumCover(trackTitle, trackArtist, isGenericArtist);
+                    const searchQuery = isGenericArtist ? trackTitle : `${trackArtist} - ${trackTitle}`;
+                    let foundAlbumArt = '';
+                    try {
+                        const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=5`);
+                        if (itunesRes.ok) {
+                            const itunesData = await itunesRes.json();
+                            if (itunesData.results && itunesData.results.length > 0) {
+                                const normTitle = trackTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                const normArtist = isGenericArtist ? '' : trackArtist.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                const bestMatch = itunesData.results.find(item => {
+                                    const itemTrack = (item.trackName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                                    const itemArtist = (item.artistName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                                    const titleOk = itemTrack.includes(normTitle) || normTitle.includes(itemTrack);
+                                    const artistOk = !normArtist || itemArtist.includes(normArtist) || normArtist.includes(itemArtist);
+                                    return titleOk && artistOk;
+                                }) || itunesData.results[0];
+
+                                if (bestMatch && bestMatch.artworkUrl100) {
+                                    foundAlbumArt = bestMatch.artworkUrl100.replace('100x100bb', '400x400bb');
+                                }
+                            }
+                        }
+                    } catch (_) {}
+
+                    if (!foundAlbumArt) {
+                        foundAlbumArt = await searchDeezerCoverJsonp(searchQuery);
+                    }
+                    if (foundAlbumArt) {
+                        coverUrl = foundAlbumArt;
                     }
                 }
 
@@ -1155,11 +1227,11 @@
                     lastKnownTracks[requestedStationKey] = {
                         programTitle,
                         trackTitle,
-                        trackArtist: trackArtist || station.slogan,
+                        trackArtist,
                         coverUrl,
                         savedAt: Date.now()
                     };
-                } else if (lastKnownTracks[requestedStationKey] && (Date.now() - lastKnownTracks[requestedStationKey].savedAt) < 5 * 60 * 1000) {
+                } else if (lastKnownTracks[requestedStationKey] && (Date.now() - lastKnownTracks[requestedStationKey].savedAt < 300000)) {
                     const cached = lastKnownTracks[requestedStationKey];
                     programTitle = cached.programTitle;
                     trackTitle = cached.trackTitle;
@@ -1181,6 +1253,7 @@
                     npCoverImg.classList.remove('hidden');
                     npFallbackVisual.classList.add('hidden');
                 } else {
+                    npCoverImg.removeAttribute('src');
                     npCoverImg.classList.add('hidden');
                     npFallbackVisual.classList.remove('hidden');
                 }
@@ -1214,33 +1287,41 @@
             currentStationKey = stationKey;
             currentStreamIndex = 0;
 
-            const baseCardClass = 'group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+            const baseCardClass = 'group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0';
             cardBremen.className = baseCardClass;
             cardKlassik.className = baseCardClass;
             cardNova.className = baseCardClass;
+            cardEksen.className = baseCardClass;
 
             badgeBremen.classList.add('opacity-0');
             badgeKlassik.classList.add('opacity-0');
             badgeNova.classList.add('opacity-0');
+            badgeEksen.classList.add('opacity-0');
 
             if (stationKey === 'bremen') {
-                cardBremen.className = 'group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                cardBremen.className = 'group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border-2 border-[#a3cf28] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0';
                 badgeBremen.classList.remove('opacity-0');
                 ambientGlow.style.backgroundColor = 'rgba(163, 207, 40, 0.15)';
                 npProgram.className = 'text-[11px] font-semibold text-[#b5dc4a] truncate';
                 playBtn.style.backgroundColor = '#a3cf28';
             } else if (stationKey === 'klassik') {
-                cardKlassik.className = 'group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border-2 border-white text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                cardKlassik.className = 'group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border-2 border-white text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0';
                 badgeKlassik.classList.remove('opacity-0');
                 ambientGlow.style.backgroundColor = 'rgba(255, 255, 255, 0.14)';
                 npProgram.className = 'text-[11px] font-semibold text-white truncate';
                 playBtn.style.backgroundColor = '#ffffff';
             } else if (stationKey === 'nova') {
-                cardNova.className = 'group relative flex flex-col items-start p-3 rounded-2xl bg-slate-900/90 border-2 border-[#f97316] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg';
+                cardNova.className = 'group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border-2 border-[#f97316] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0';
                 badgeNova.classList.remove('opacity-0');
                 ambientGlow.style.backgroundColor = 'rgba(249, 115, 22, 0.18)';
                 npProgram.className = 'text-[11px] font-semibold text-orange-400 truncate';
                 playBtn.style.backgroundColor = '#f97316';
+            } else if (stationKey === 'eksen') {
+                cardEksen.className = 'group relative flex flex-col items-start p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 border-2 border-[#facc15] text-left transition-all duration-200 hover:bg-slate-800/90 active:scale-[0.98] shadow-lg min-w-0';
+                badgeEksen.classList.remove('opacity-0');
+                ambientGlow.style.backgroundColor = 'rgba(250, 204, 21, 0.18)';
+                npProgram.className = 'text-[11px] font-semibold text-yellow-300 truncate';
+                playBtn.style.backgroundColor = '#facc15';
             }
 
             document.querySelectorAll('.eq-bar').forEach(bar => {
@@ -1257,6 +1338,7 @@
             npProgram.textContent = getCurrentProgramName(stationKey);
             npTrack.textContent = 'Yayın bilgisi alınıyor...';
             npArtist.textContent = station.slogan;
+            npCoverImg.removeAttribute('src');
             npCoverImg.classList.add('hidden');
             npFallbackVisual.classList.remove('hidden');
 
@@ -1292,9 +1374,48 @@
             const streamUrl = station.streams[currentStreamIndex] || station.streams[0];
             hideMessage();
             setStatus('connecting', 'Bağlanıyor...');
+            destroyHlsInstance();
 
+            if (streamUrl.includes('.m3u8')) {
+                if (audio.canPlayType('application/vnd.apple.mpegurl')) {
+                    audio.src = streamUrl;
+                    const playPromise = audio.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            isPlaying = true;
+                            updatePlayButtonUI(true);
+                            setStatus('live', 'Canlı Yayında');
+                        }).catch(() => {
+                            tryNextStreamOrFail();
+                        });
+                    }
+                } else if (window.Hls && Hls.isSupported()) {
+                    hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+                    hlsInstance.loadSource(streamUrl);
+                    hlsInstance.attachMedia(audio);
+                    hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+                        audio.play().then(() => {
+                            isPlaying = true;
+                            updatePlayButtonUI(true);
+                            setStatus('live', 'Canlı Yayında');
+                        }).catch(() => {
+                            tryNextStreamOrFail();
+                        });
+                    });
+                    hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+                        if (data && data.fatal) {
+                            tryNextStreamOrFail();
+                        }
+                    });
+                } else {
+                    tryNextStreamOrFail();
+                }
+                return;
+            }
+
+            // Orijinal 3 radyo (Bremen Eins, Klassik Radio, Nova Classic Rock) birebir aynı doğrudan MP3 akışı
             audio.src = streamUrl;
-            audio.load();
+
             const playPromise = audio.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
@@ -1308,6 +1429,7 @@
         }
 
         function pausePlayback() {
+            destroyHlsInstance();
             audio.pause();
             audio.removeAttribute('src');
             audio.load();
@@ -1317,6 +1439,7 @@
         }
 
         function tryNextStreamOrFail() {
+            destroyHlsInstance();
             const station = STATIONS[currentStationKey];
             if (currentStreamIndex + 1 < station.streams.length) {
                 currentStreamIndex++;
@@ -1460,7 +1583,6 @@
             } catch (_) {}
         }
 
-        // İlk yükleme ve 15 saniyede bir otomatik canlı parça güncellemesi
         selectStation('bremen', false);
         nowPlayingInterval = setInterval(() => fetchNowPlaying(false), 15000);
     </script>
